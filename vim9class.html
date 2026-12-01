@@ -3,7 +3,7 @@ layout: viai-doc
 helpname: 'vim9class'
 ---
 <div id='vimCodeElement'>
-<a class="Constant" href="vim9class.html" name="vim9class.txt">vim9class.txt</a>&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Nov 25<br>
+<a class="Constant" href="vim9class.html" name="vim9class.txt">vim9class.txt</a>&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Nov 30<br>
 <br>
 <br>
 <span class="Identifier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIAI リファレンスマニュアル</span><br>
@@ -963,8 +963,17 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 &nbsp;&nbsp;&nbsp;&nbsp;endenum</div>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#enumvalue" name="enumvalue">enumvalue</a>&nbsp;<a class="Constant" href="vim9class.html#E1422" name="E1422">E1422</a>&nbsp;<a class="Constant" href="vim9class.html#E1428" name="E1428">E1428</a><br>
-列挙値はコンマで区切られる。1 行に複数の列挙値を並べることができる。最後の列挙<br>
-値の後にはコンマを付けるべきではない。重複した列挙値は許されない。<br>
+列挙値はコンマで区切られる。1 行に複数の列挙値を並べることができる。列挙値の後<br>
+ろにはコメントを続けることができる。<a class="Comment" href="vim9class.html#:endenum">endenum</a>&nbsp;が直後に続く場合を除き、最後の列<br>
+挙値の後にはコンマを付けるべきではない。重複した列挙値は許されない。<br>
+<br>
+列挙値は、列挙型の変数およびメソッドより前に、最初に並べなければならない。値を<br>
+持たない列挙型も許され、その場合 &quot;values&quot; リストは空になる (<a class="Identifier" href="vim9class.html#enum-values">enum-values</a>&nbsp;を参<br>
+照):<br>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;enum Empty<br>
+&nbsp;&nbsp;&nbsp;&nbsp;endenum</div>
+<br>
 <br>
 列挙値には、列挙型の名前に続けて値の名前を書いてアクセスする:<br>
 <br>
@@ -972,7 +981,8 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 <br>
 列挙型はクラスとして扱われ、各列挙値は本質的にそのクラスのインスタンスである。<br>
 <a class="Identifier" href="vim9class.html#new()">new()</a>&nbsp;メソッドによる通常のオブジェクトのインスタンス化とは異なり、列挙型のイ<br>
-ンスタンスをこの方法で作ることはできない。<br>
+ンスタンスをこの方法で作ることはできない。&quot;Color.new()&quot; を使うと&nbsp;<a class="Identifier" href="vim9class.html#E1325">E1325</a>&nbsp;にな<br>
+る。<br>
 <br>
 列挙型は&nbsp;<a class="Identifier" href="vim9.html#Vim9">Vim9</a>&nbsp;script ファイルの中でのみ定義できる。&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#E1414" name="E1414">E1414</a><br>
 列挙型は関数の中では定義できない。&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#E1435" name="E1435">E1435</a><br>
@@ -982,7 +992,8 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 字でも小文字でも始めることができる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#E1416" name="E1416">E1416</a><br>
-列挙型はインターフェイスを実装できるが、クラスを拡張することはできない:<br>
+列挙型はインターフェイスを実装できるが、クラスまたは他の列挙型を拡張することは<br>
+できない:<br>
 <br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;enum MyEnum implements MyIntf<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Value1,<br>
@@ -992,11 +1003,34 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enddef<br>
 &nbsp;&nbsp;&nbsp;&nbsp;endenum</div>
 <br>
+そうすると、インターフェイスの型が期待される所で列挙値を使用できる。クラスは列<br>
+挙型を拡張できない。これは&nbsp;<a class="Identifier" href="vim9class.html#E1354">E1354</a>&nbsp;になる。<br>
+<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#enum-constructor" name="enum-constructor">enum-constructor</a><br>
 列挙型の中の列挙値のオブジェクトは、他のオブジェクトと同様に&nbsp;<a class="Identifier" href="vim9class.html#new()">new()</a>&nbsp;メソッド<br>
 を使って構築される。関数を呼ぶのと同じように、列挙値の名前の後に引数を指定する<br>
 ことで、列挙型のコンストラクタに引数を渡すことができる。デフォルトのコンストラ<br>
-クタは引数を持たない。<br>
+クタは、オブジェクト変数ごとに省略可能な引数を持つ。<a class="Identifier" href="vim9class.html#default-constructor">default-constructor</a>&nbsp;を参<br>
+照。&quot;name&quot; および &quot;ordinal&quot; オブジェクト変数 (<a class="Identifier" href="vim9class.html#enum-name">enum-name</a>&nbsp;および<br>
+<a class="Identifier" href="vim9class.html#enum-ordinal">enum-ordinal</a>&nbsp;を参照) は、コンストラクタが呼び出される時点ですでに設定されて<br>
+いる。<br>
+<br>
+列挙型のコンストラクタはジェネリック関数にできる。<a class="Identifier" href="vim9.html#generic-functions">generic-functions</a>&nbsp;を参照。<br>
+その場合、型引数は列挙値の名前の後ろに指定する:<br>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;enum Pair<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Words&lt;string, string&gt;('hello', 'world'),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Flags&lt;bool, bool&gt;(true, false)</div>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const first: any<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const second: any</div>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def new&lt;T, U&gt;(f: T, s: U)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.first = f<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.second = s<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enddef<br>
+&nbsp;&nbsp;&nbsp;&nbsp;endenum</div>
+<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#E1417" name="E1417">E1417</a><br>
 列挙型には、クラス変数、クラスメソッド、オブジェクト変数、オブジェクトメソッド<br>
@@ -1021,8 +1055,10 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 &nbsp;&nbsp;&nbsp;&nbsp;echo Planet.Earth.has_rings</div>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#E1421" name="E1421">E1421</a>&nbsp;<a class="Constant" href="vim9class.html#E1423" name="E1423">E1423</a>&nbsp;<a class="Constant" href="vim9class.html#E1424" name="E1424">E1424</a>&nbsp;<a class="Constant" href="vim9class.html#E1425" name="E1425">E1425</a><br>
-列挙型とその値は変更できない。それらを数値型や文字列型として使用することはでき<br>
-ない。列挙値は変更可能なインスタンス変数を宣言できる。<br>
+列挙型とその値は変更できない。列挙値は変更できない&nbsp;<a class="Identifier" href="vim9class.html#E1423">E1423</a>。列挙型は値として使<br>
+用できず、例えば変数に代入することはできない&nbsp;<a class="Identifier" href="vim9class.html#E1421">E1421</a>。列挙値は数値&nbsp;<a class="Identifier" href="vim9class.html#E1424">E1424</a>&nbsp;ま<br>
+たは文字列&nbsp;<a class="Identifier" href="vim9class.html#E1425">E1425</a>&nbsp;として使用できない。列挙値は、例えば &quot;public var&quot; で、変更<br>
+可能なインスタンス変数を宣言できる。<a class="Identifier" href="vim9class.html#public-variable">public-variable</a>&nbsp;を参照。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#enum-name" name="enum-name">enum-name</a>&nbsp;<a class="Constant" href="vim9class.html#E1427" name="E1427">E1427</a><br>
 各列挙値のオブジェクトは、列挙値の名前を含む &quot;name&quot; インスタンス変数を持つ。こ<br>
@@ -1063,14 +1099,16 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 上の列挙型の定義は、以下のクラス定義と同等である:<br>
 <br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;class Planet<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public static final Mercury: Planet = Planet.new('Mercury', 0)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public static final Venus: Planet = Planet.new('Venus', 1)</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static const Mercury: Planet = Planet.new('Mercury', 0)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static const Venus: Planet = Planet.new('Venus', 1)</div>
 <br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public static const values: list&lt;Planet&gt; = [Planet.Mercury, Planet.Venus]</div>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static const values: list&lt;Planet&gt; = [Planet.Mercury, Planet.Venus]</div>
 <br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public const name: string<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public const ordinal: number<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const name: string<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const ordinal: number<br>
 &nbsp;&nbsp;&nbsp;&nbsp;endclass</div>
+<br>
+違いは、new() を使用してさらに列挙値を作ることはできないことである。<br>
 <br>
 列挙型は、通常のクラスと同じように、オブジェクト変数とメソッドを含むことができ<br>
 る:<br>
@@ -1087,6 +1125,41 @@ protected アクセスのものを含め、すべてのオブジェクト変数�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enddef<br>
 &nbsp;&nbsp;&nbsp;&nbsp;endenum<br>
 &nbsp;&nbsp;&nbsp;&nbsp;echo Color.Magenta.Get_RGB()</div>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#enum-type" name="enum-type">enum-type</a><br>
+列挙型の名前は、例えば変数、関数の引数、またはリストの要素に対して、その列挙値<br>
+の型として使用される。列挙型が期待される所で他の列挙型の値を使用することはでき<br>
+ない: これは、変数またはリストの要素では&nbsp;<a class="Identifier" href="vim9.html#E1012">E1012</a>&nbsp;に、関数の引数では&nbsp;<a class="Identifier" href="vim9.html#E1013">E1013</a>&nbsp;に<br>
+なる:<br>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;def Paint(c: Color): list&lt;Color&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return [c, Color.Gray]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;enddef</div>
+<br>
+<a class="Identifier" href="builtin.html#type()">type()</a>&nbsp;は列挙型に対しては&nbsp;<a class="Identifier" href="eval.html#v:t_enum">v:t_enum</a>&nbsp;を、列挙値に対しては&nbsp;<a class="Identifier" href="eval.html#v:t_enumvalue">v:t_enumvalue</a>&nbsp;を<br>
+返す。<a class="Identifier" href="builtin.html#typename()">typename()</a>&nbsp;はどちらに対しても &quot;enum<span class="Special">&lt;Color&gt;</span>&quot; を返す。<a class="Identifier" href="builtin.html#string()">string()</a>&nbsp;は列挙<br>
+型に対しては &quot;enum Color&quot; を、列挙値に対しては他のオブジェクト変数を含めて<br>
+&quot;enum Color.Gray {name: 'Gray', ordinal: 2, ...}&quot; を返す。<br>
+<br>
+列挙値は &quot;==&quot;、&quot;!=&quot;、&quot;is&quot; および &quot;isnot&quot; を使って比較できる。各列挙値は単一の<br>
+オブジェクトである。<a class="Identifier" href="vim9.html#vim9-comparators">vim9-comparators</a>&nbsp;を参照。他の比較演算子は列挙値には使用<br>
+できない。<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9class.html#enum-export" name="enum-export">enum-export</a><br>
+列挙型は、クラスと同様に、スクリプトからエクスポートし、他のスクリプトでイン<br>
+ポートできる (<a class="Identifier" href="vim9.html#vim9-export">vim9-export</a>&nbsp;および&nbsp;<a class="Identifier" href="vim9.html#vim9-import">vim9-import</a>&nbsp;を参照)。例えば、ファイル<br>
+&quot;colors.vim&quot; の中で:<br>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;vim9script<br>
+&nbsp;&nbsp;&nbsp;&nbsp;export enum Color<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Red, Green<br>
+&nbsp;&nbsp;&nbsp;&nbsp;endenum</div>
+<br>
+そして、他のスクリプトで:<br>
+<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;vim9script<br>
+&nbsp;&nbsp;&nbsp;&nbsp;import './colors.vim'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;var c: colors.Color = colors.Color.Green</div>
 <br>
 <span class="PreProc">==============================================================================</span><br>
 <br>
