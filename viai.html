@@ -3,7 +3,7 @@ layout: viai-doc
 helpname: 'viai'
 ---
 <div id='vimCodeElement'>
-<a class="Constant" href="viai.html" name="viai.txt">viai.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Dec 04<br>
+<a class="Constant" href="viai.html" name="viai.txt">viai.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Dec 05<br>
 <br>
 <br>
 <span class="Identifier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIAI リファレンスマニュアル</span><br>
@@ -45,6 +45,7 @@ Vim メンテナーである Hirohito Higashi (h-east) によって開発され�
 &nbsp;&nbsp;照。ただし、Python 3 以外の言語インターフェイスを使用するものは除く。<br>
 &nbsp;&nbsp;<a class="Identifier" href="viai.html#viai-interfaces">viai-interfaces</a>&nbsp;を参照。<br>
 - ViAI は、Vim との互換性を可能な限り保ちつつ、独自の機能を追加する。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="viai.html#viai-vim-patches-not-imported" name="viai-vim-patches-not-imported">viai-vim-patches-not-imported</a><br>
 - Vim のパッチは原則として ViAI に取り込まれる。取り込まれないものは以下に列挙<br>
 &nbsp;&nbsp;されている:<br>
 &nbsp;&nbsp;<span class="Constant"><a href="https://github.com/viai-editor/viai/blob/master/tools/vim-patch-not-imported.txt">https://github.com/viai-editor/viai/blob/master/tools/vim-patch-not-imported.txt</a></span><br>
@@ -142,6 +143,7 @@ ViAI は、1.0 から始まる独自のバージョン番号、および独自�
 動画面および&nbsp;<a class="Identifier" href="various.html#:version">:version</a>&nbsp;は、ViAI のバージョン、および ViAI が基にしている Vim<br>
 のバージョンを表示する。&quot;:version&quot; は、ViAI のパッチを &quot;Included patches&quot; とし<br>
 て、Vim のパッチを &quot;Included Vim patches&quot; として一覧表示する。<br>
+<a class="Identifier" href="viai.html#viai-vim-patches">viai-vim-patches</a>&nbsp;を参照。<br>
 <br>
 Vim 用に書かれたプラグインが動作し続けるように、<a class="Identifier" href="eval.html#v:version">v:version</a>、<a class="Identifier" href="eval.html#v:versionlong">v:versionlong</a><br>
 および has(&quot;patch-9.2.1186&quot;) は Vim のバージョンを返す。<a class="Identifier" href="eval.html#v:viai_version">v:viai_version</a>&nbsp;およ<br>
@@ -156,6 +158,22 @@ Vim 用に書かれたプラグインが動作し続けるように、<a class="
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if has(&quot;viai&quot;)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; ViAI のみの設定<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;endif</div>
+<br>
+ViAI が却下した Vim のパッチに対しては、そのパッチの Vim のバージョンが現在の<br>
+ものより古い場合も、has(&quot;patch-9.2.1440&quot;) は偽となる。Vim では、古い Vim のバー<br>
+ジョンのすべてのパッチに対して真となる。<a class="Identifier" href="builtin.html#has-patch">has-patch</a>&nbsp;を参照。<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="viai.html#viai-vim-patches" name="viai-vim-patches">viai-vim-patches</a><br>
+&quot;:version&quot; は、1 から、含まれる最大のものまでの Vim のパッチの範囲を、その範囲<br>
+で含まれないパッチの数と共に表示する。<br>
+例:<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;Included Vim patches: 1-1470 (2 not included, see :help viai-vim-patches)</div>
+<br>
+含まれないパッチを一覧表示するには:<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;:echo range(1, v:versionlong % 10000)-&gt;filter('!has(printf(&quot;patch-%d.%d.%d&quot;, v:version / 100, v:version % 100, v:val))')</div>
+<br>
+取り込まれない Vim のパッチは、その理由と共に列挙されている。<br>
+<a class="Identifier" href="viai.html#viai-vim-patches-not-imported">viai-vim-patches-not-imported</a>&nbsp;を参照。<br>
 <br>
 <span class="PreProc">==============================================================================</span><br>
 4. ユーザー設定&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="viai.html#viai-config" name="viai-config">viai-config</a><br>
