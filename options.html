@@ -3,7 +3,7 @@ layout: viai-doc
 helpname: 'options'
 ---
 <div id='vimCodeElement'>
-<a class="Constant" href="options.html" name="options.txt">options.txt</a>&nbsp;&nbsp; For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Nov 24<br>
+<a class="Constant" href="options.html" name="options.txt">options.txt</a>&nbsp;&nbsp; For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Dec 15<br>
 <br>
 <br>
 <span class="Identifier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIAI リファレンスマニュアル</span><br>
@@ -4036,7 +4036,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;マンドの引数である。2 番目の引数は&nbsp;<a class="Identifier" href="eval.html#Boolean">Boolean</a>&nbsp;で、関数が呼び出されて<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="editing.html#:find">:find</a>&nbsp;コマンドのコマンドライン補完にマッチしたリストを取得した時に<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#v:true">v:true</a>&nbsp;に設定される。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;関数はリストを返す必要があり、そのリストは<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;関数は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;を返す必要があり、そのリストは<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="map.html#:command-completion-customlist">:command-completion-customlist</a>&nbsp;関数の戻り値と同様に処理される。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;関数は、<a class="Type" href="options.html#'path'">'path'</a>&nbsp;で指定されたすべてのディレクトリを処理できる。<br>
@@ -9274,10 +9274,10 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{</span><a class="Identifier" href="various.html#+eval">+eval</a><span class="Special">&nbsp;機能付きでコンパイルされたときのみ有効}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;このオプションは、タグ検索 (<a class="Identifier" href="builtin.html#taglist()">taglist()</a>&nbsp;を含む) を実行するために使用さ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;れる関数を指定する。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;この関数はタグパターンを取得し、一致するタグのリストを返さなければなら<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ない。<a class="Identifier" href="tagsrch.html#tag-function">tag-function</a>&nbsp;を参照。関数の書き方と例の説明がある。値として関<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;数名、<a class="Identifier" href="eval.html#lambda">lambda</a>、<a class="Identifier" href="eval.html#Funcref">Funcref</a>&nbsp;が使える。詳細は&nbsp;<a class="Identifier" href="options.html#option-value-function">option-value-function</a>&nbsp;を<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;参照。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;この関数はタグパターンを取得し、一致するタグの&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;を返さなければな<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;らない。<a class="Identifier" href="tagsrch.html#tag-function">tag-function</a>&nbsp;を参照。関数の書き方と例の説明がある。値として<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;関数名、<a class="Identifier" href="eval.html#lambda">lambda</a>、<a class="Identifier" href="eval.html#Funcref">Funcref</a>&nbsp;が使える。詳細は&nbsp;<a class="Identifier" href="options.html#option-value-function">option-value-function</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;を参照。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;セキュリティ上の理由から、このオプションを&nbsp;<a class="Identifier" href="options.html#modeline">modeline</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#sandbox">sandbox</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;内で設定することはできない。<br>
 <br>
