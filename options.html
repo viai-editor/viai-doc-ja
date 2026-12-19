@@ -1456,7 +1456,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set bexpr=s:MyBalloonExpr()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set bexpr=&lt;SID&gt;SomeBalloonExpr()</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; そうでない場合、式はオプションが設定されたスクリプトのコンテキストで評<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな要素を使用できる。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな項目を使用できる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;このオプションがモードラインで設定されたときは、式はサンドボックス<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a class="Identifier" href="eval.html#sandbox">sandbox</a>) の中で評価される。<a class="Identifier" href="eval.html#sandbox-option">sandbox-option</a>&nbsp;を参照。<br>
@@ -1469,7 +1469,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;バルーンのテキスト中の改行が機能するかを調べるにはこれを使う:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if has(&quot;balloon_multiline&quot;)</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; これがサポートされているなら文字列 &quot;\n&quot; は新規行を開始する。この式を評<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価した結果がリスト<a class="Identifier" href="eval.html#List">List</a>になる場合は、そのリストの各要素を文字列とし、<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価した結果がリスト<a class="Identifier" href="eval.html#List">List</a>になる場合は、そのリストの各項目を文字列とし、<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;それらの間に &quot;\n&quot; を置くのと同じことになる。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">NOTE:</span>&nbsp;このオプションは、<a class="Type" href="options.html#'compatible'">'compatible'</a>&nbsp;がオンになると &quot;&quot; になるので注意。<br>
 <br>
@@ -1829,7 +1829,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set charconvert=s:MyConvert()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set charconvert=&lt;SID&gt;SomeConvert()</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; そうでない場合、式はオプションが設定されたスクリプトのコンテキストで評<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな要素を使用できる。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな項目を使用できる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;セキュリティ上の理由から、このオプションを&nbsp;<a class="Identifier" href="options.html#modeline">modeline</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#sandbox">sandbox</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;内で設定することはできない。<br>
@@ -1903,8 +1903,8 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="various.html#+wayland_clipboard">+wayland_clipboard</a><span class="Special">&nbsp;または&nbsp;</span><a class="Identifier" href="various.html#+clipboard_provider">+clipboard_provider</a><span class="Special">&nbsp;機能</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">付きでコンパイルされたもののみ有効}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;コンマ区切りのキーワードのリストを指定する。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">Note:</span>&nbsp;要素の1つとして &quot;exclude:&quot; がある場合、要素を後ろに追加すること<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;はできない。従って += で後方への要素の追加ではなく ^= を使って前方への<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">Note:</span>&nbsp;項目の1つとして &quot;exclude:&quot; がある場合、項目を後ろに追加すること<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;はできない。従って += で後方への項目の追加ではなく ^= を使って前方への<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;追加をする。例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set clipboard^=unnamed</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GUI を使用する場合は、<a class="Identifier" href="options.html#'go-A'">'go-A'</a>&nbsp;を参照。<br>
@@ -4124,7 +4124,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;オプション&nbsp;<a class="Type" href="options.html#'foldmethod'">'foldmethod'</a>&nbsp;が &quot;expr&quot; のときに使われる expression。これは<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;折り畳みの深さを求めるために各行について評価される。コンテキストには<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Type" href="options.html#'foldexpr'">'foldexpr'</a>&nbsp;が設定されたスクリプトのものが設定され、スクリプトローカル<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の要素へアクセスできる。使い方は&nbsp;<a class="Identifier" href="fold.html#fold-expr">fold-expr</a>&nbsp;を参照。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の項目へアクセスできる。使い方は&nbsp;<a class="Identifier" href="fold.html#fold-expr">fold-expr</a>&nbsp;を参照。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;このオプションがモードラインで設定されたときは、式はサンドボックス<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a class="Identifier" href="eval.html#sandbox">sandbox</a>) の中で評価される。<a class="Identifier" href="eval.html#sandbox-option">sandbox-option</a>&nbsp;を参照。<br>
@@ -4261,7 +4261,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{</span><a class="Identifier" href="various.html#+folding">+folding</a><span class="Special">&nbsp;機能付きでコンパイルされたときのみ有効}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;閉じられた折り畳みのところに表示されるテキストを生成する expression を<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;指定する。コンテキストには&nbsp;<a class="Type" href="options.html#'foldexpr'">'foldexpr'</a>&nbsp;が設定されたスクリプトのものが設<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;定され、スクリプトローカルの要素へアクセスできる。使い方は<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;定され、スクリプトローカルの項目へアクセスできる。使い方は<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="fold.html#fold-foldtext">fold-foldtext</a>&nbsp;を参照。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;このオプションがモードラインで設定されたときは、式はサンドボックス<br>
@@ -4306,7 +4306,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set formatexpr=s:MyFormatExpr()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set formatexpr=&lt;SID&gt;SomeFormatExpr()</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; そうでない場合、式はオプションが設定されたスクリプトのコンテキストで評<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな要素を使用できる。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな項目を使用できる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;このオプションがモードラインで設定されたときは、式はサンドボックス<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a class="Identifier" href="eval.html#sandbox">sandbox</a>) の中で評価される。<a class="Identifier" href="eval.html#sandbox-option">sandbox-option</a>&nbsp;を参照。その場合、サン<br>
@@ -5266,7 +5266,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setlocal includeexpr=s:MyIncludeExpr()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setlocal includeexpr=&lt;SID&gt;SomeIncludeExpr()</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; そうでない場合、式はオプションが設定されたスクリプトのコンテキストで評<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな要素を使用できる。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな項目を使用できる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;値が引数なしの単なる関数呼び出しであれば、より効率的である、<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#expr-option-function">expr-option-function</a>を参照のこと。<br>
@@ -5348,7 +5348,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set indentexpr=s:MyIndentExpr()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set indentexpr=&lt;SID&gt;SomeIndentExpr()</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; そうでない場合、式はオプションが設定されたスクリプトのコンテキストで評<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな要素を使用できる。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;価され、その結果スクリプトローカルな項目を使用できる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;引数なしで関数呼び出しを使用する利点は、高速であることである。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#expr-option-function">expr-option-function</a>&nbsp;を参照。<br>
@@ -8541,7 +8541,7 @@ Vim 7.2より新しいバージョンでのみモードラインを使うには�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;グローバル<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{</span><a class="Identifier" href="various.html#+syntax">+syntax</a><span class="Special">&nbsp;機能付きでコンパイルされたときのみ利用可能}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;スペリング候補の方法を指定する。コマンド&nbsp;<a class="Identifier" href="spell.html#z=">z=</a>&nbsp;と関数&nbsp;<a class="Identifier" href="builtin.html#spellsuggest()">spellsuggest()</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の両方に適用される。次の要素のコンマ区切りのリストになる:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の両方に適用される。次の項目のコンマ区切りのリストになる:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;best&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;英語にもっともよく対応している内部メソッド。&quot;fast&quot; 方<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;式と同じように相異点を発見した上で、音の近さによるスコ<br>

@@ -66,10 +66,10 @@ helpname: 'eval'
 文字列&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NUL で終端された 8 ビット符号なし文字 (バイト) の文字列。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#expr-string">expr-string</a>&nbsp;例: &quot;ab\txx\&quot;--&quot;&nbsp;&nbsp;'x-z''a,c'<br>
 <br>
-リスト&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;要素の順序付きの並び。詳細は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;を参照。<br>
+リスト&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;項目の順序付きの並び。詳細は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;を参照。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例: [1, 2, ['a', 'b']]<br>
 <br>
-タプル&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;要素の順序付きの不変な並び。詳細は&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;を参照。<br>
+タプル&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;項目の順序付きの不変な並び。詳細は&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;を参照。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例: (1, 2, ('a', 'b'))<br>
 <br>
 辞書&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;順序を持たない連想配列: 各エントリはキーおよび値を持つ。<br>
@@ -285,38 +285,38 @@ Funcref は、オプションで辞書および/または引数を束縛する�
 <br>
 <span class="PreProc">1.3 リスト</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#list" name="list">list</a>&nbsp;<a class="Constant" href="eval.html#List" name="List">List</a>&nbsp;<a class="Constant" href="eval.html#Lists" name="Lists">Lists</a>&nbsp;<a class="Constant" href="eval.html#E686" name="E686">E686</a><br>
-リストは要素の順序付きの並びである。要素はどの型でもよい。要素はインデックス番<br>
-号でアクセスできる。要素は並びの任意の位置に追加および削除できる。<br>
+リストは項目の順序付きの並びである。項目はどの型でもよい。項目はインデックス番<br>
+号でアクセスできる。項目は並びの任意の位置に追加および削除できる。<br>
 <br>
 <br>
 <span class="PreProc">リスト作成</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E696" name="E696">E696</a>&nbsp;<a class="Constant" href="eval.html#E697" name="E697">E697</a><br>
-リストは、角括弧の中のコンマで区切られた要素の並びで作成される。例:<br>
+リストは、角括弧の中のコンマで区切られた項目の並びで作成される。例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let mylist = [1, &quot;two&quot;, 3, &quot;four&quot;]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let emptylist = []</div>
 <br>
-要素には任意の式を使える。要素にリストを使うと、リストのリストが作成される:<br>
+項目には任意の式を使える。項目にリストを使うと、リストのリストが作成される:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let nestlist = [[11, 12], [21, 22], [31, 32]]</div>
 <br>
-最後の要素の後の余分なコンマは無視される。<br>
+最後の項目の後の余分なコンマは無視される。<br>
 <br>
 <br>
 <span class="PreProc">リストインデックス</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#list-index" name="list-index">list-index</a>&nbsp;<a class="Constant" href="eval.html#E684" name="E684">E684</a><br>
-リストの要素は、リストの後ろの角括弧の中にインデックスを置くことでアクセスでき<br>
-る。インデックスは 0 から始まるので、最初の要素のインデックスは 0 である。<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mylist[0]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最初の要素を得る: 1<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mylist[2]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 3 番目の要素を得る: 3</div>
+リストの項目は、リストの後ろの角括弧の中にインデックスを置くことでアクセスでき<br>
+る。インデックスは 0 から始まるので、最初の項目のインデックスは 0 である。<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mylist[0]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最初の項目を得る: 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mylist[2]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 3 番目の項目を得る: 3</div>
 <br>
-結果の要素がリストであるとき、これを繰り返すことができる:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = nestlist[0][1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最初のリストの、2 番目の要素を<br>
+結果の項目がリストであるとき、これを繰り返すことができる:<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = nestlist[0][1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最初のリストの、2 番目の項目を<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 得る: 12</div>
 <br>
-負のインデックスは末尾から数えられる。インデックス -1 はリストの最後の要素を、<br>
--2 は最後から 2 番目の要素を指し、以下同様である。<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let last = mylist[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最後の要素を得る: &quot;four&quot;</div>
+負のインデックスは末尾から数えられる。インデックス -1 はリストの最後の項目を、<br>
+-2 は最後から 2 番目の項目を指し、以下同様である。<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let last = mylist[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最後の項目を得る: &quot;four&quot;</div>
 <br>
-無効なインデックスに対するエラーを避けるには、<a class="Identifier" href="builtin.html#get()">get()</a>&nbsp;関数を使う。要素が使用可<br>
+無効なインデックスに対するエラーを避けるには、<a class="Identifier" href="builtin.html#get()">get()</a>&nbsp;関数を使う。項目が使用可<br>
 能でないとき、0 または指定したデフォルト値を返す:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo get(mylist, idx)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo get(mylist, idx, &quot;NONE&quot;)</div>
@@ -327,7 +327,7 @@ Funcref は、オプションで辞書および/または引数を束縛する�
 2 つのリストは &quot;+&quot; 演算子で連結できる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let longlist = mylist + [5, 6]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let longlist = [5, 6] + mylist</div>
-要素を先頭または末尾に追加するには、それを [] で囲んでリストにする。<br>
+項目を先頭または末尾に追加するには、それを [] で囲んでリストにする。<br>
 <br>
 リストは&nbsp;<a class="Identifier" href="eval.html#:let+=">:let+=</a>&nbsp;または&nbsp;<a class="Identifier" href="builtin.html#extend()">extend()</a>&nbsp;を使って、別のリストとその場で連結できる:<br>
 <br>
@@ -346,15 +346,15 @@ Funcref は、オプションで辞書および/または引数を束縛する�
 <br>
 最初のインデックスの省略は 0 と同様である。最後のインデックスの省略は -1 と同<br>
 様である。<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let endlist = mylist[2:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 要素 2 から最後まで: [3, &quot;four&quot;]<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let shortlist = mylist[2:2]&nbsp;&nbsp;&nbsp;&nbsp;&quot; 1 つの要素のリスト: [3]<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let endlist = mylist[2:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 項目 2 から最後まで: [3, &quot;four&quot;]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let shortlist = mylist[2:2]&nbsp;&nbsp;&nbsp;&nbsp;&quot; 1 つの項目のリスト: [3]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let otherlist = mylist[:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リストのコピーを作る</div>
 <br>
 最後のインデックスは含まれることに注意。排他的なインデックスを使う方を好む場合<br>
 は、<a class="Identifier" href="builtin.html#slice()">slice()</a>&nbsp;関数を使う。<br>
 <br>
-最初のインデックスがリストの最後の要素を超えている場合、または最後のインデック<br>
-スが最初の要素より前の場合、結果は空のリストになる。エラーメッセージは出ない。<br>
+最初のインデックスがリストの最後の項目を超えている場合、または最後のインデック<br>
+スが最初の項目より前の場合、結果は空のリストになる。エラーメッセージは出ない。<br>
 <br>
 最後のインデックスがリストの長さ以上の場合、長さから 1 を引いたものが使われる:<br>
 <br>
@@ -377,8 +377,8 @@ mylist[s : e]。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [1, 2, 3, 4]<br>
 <br>
 リストのコピーの作成は&nbsp;<a class="Identifier" href="builtin.html#copy()">copy()</a>&nbsp;関数で行われる。上で説明したように、[:] を使っ<br>
-てもうまくいく。これはリストの浅いコピーを作る: リスト内のリストの要素を変更す<br>
-ることは、コピーされたリスト内の要素も変更する:<br>
+てもうまくいく。これはリストの浅いコピーを作る: リスト内のリストの項目を変更す<br>
+ることは、コピーされたリスト内の項目も変更する:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let aa = [[1, 'a'], 2, 3]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let bb = copy(aa)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call add(aa, 4)<br>
@@ -401,7 +401,7 @@ mylist[s : e]。<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo alist == blist</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1<br>
 <br>
-<span class="Todo">Note</span>&nbsp;リストの比較について: 2 つのリストは、同じ長さを持ち、すべての要素が &quot;==&quot;<br>
+<span class="Todo">Note</span>&nbsp;リストの比較について: 2 つのリストは、同じ長さを持ち、すべての項目が &quot;==&quot;<br>
 を使った場合と同様に等しいと比較される場合、等しいとみなされる。1 つの例外があ<br>
 る: 数値を文字列と比較するとき、それらは異なるとみなされる。変数に &quot;==&quot; を使っ<br>
 た場合のような自動的な型変換はない。例:<br>
@@ -423,12 +423,12 @@ mylist[s : e]。<br>
 <br>
 <span class="PreProc">リストアンパック</span><br>
 <br>
-リストの要素を個別の変数にアンパックするには、リストの要素のように、変数を角括<br>
+リストの項目を個別の変数にアンパックするには、リストの項目のように、変数を角括<br>
 弧の中に入れる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let [var1, var2] = mylist</div>
 <br>
-変数の数がリストの要素の数と一致しないとき、これはエラーになる。リストからの余<br>
-分な要素を扱うには、&quot;;&quot; および変数名を追加する:<br>
+変数の数がリストの項目の数と一致しないとき、これはエラーになる。リストからの余<br>
+分な項目を扱うには、&quot;;&quot; および変数名を追加する:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let [var1, var2; rest] = mylist</div>
 <br>
 これは以下のように動作する:<br>
@@ -436,21 +436,21 @@ mylist[s : e]。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let var2 = mylist[1]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let rest = mylist[2:]</div>
 <br>
-ただし、要素が 2 つだけの場合、エラーにはならない。そのとき &quot;rest&quot; は空のリス<br>
+ただし、項目が 2 つだけの場合、エラーにはならない。そのとき &quot;rest&quot; は空のリス<br>
 トになる。<br>
 <br>
 <br>
 <span class="PreProc">リスト変更</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#list-modification" name="list-modification">list-modification</a><br>
-リストの特定の要素を変更するには、このように&nbsp;<a class="Identifier" href="eval.html#:let">:let</a>&nbsp;を使う:<br>
+リストの特定の項目を変更するには、このように&nbsp;<a class="Identifier" href="eval.html#:let">:let</a>&nbsp;を使う:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let list[4] = &quot;four&quot;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let listlist[0][3] = item</div>
 <br>
-リストの一部を変更するには、変更する最初および最後の要素を指定できる。値は少な<br>
-くともその範囲の要素数を持たなければならない:<br>
+リストの一部を変更するには、変更する最初および最後の項目を指定できる。値は少な<br>
+くともその範囲の項目数を持たなければならない:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let list[3:5] = [3, 4, 5]</div>
 <br>
-リストにその場で要素を追加するには、<a class="Identifier" href="eval.html#:let+=">:let+=</a>&nbsp;(<a class="Identifier" href="eval.html#list-concatenation">list-concatenation</a>) を使うこと<br>
+リストにその場で項目を追加するには、<a class="Identifier" href="eval.html#:let+=">:let+=</a>&nbsp;(<a class="Identifier" href="eval.html#list-concatenation">list-concatenation</a>) を使うこと<br>
 ができる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let listA = [1, 2]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let listA += [3, 4]</div>
@@ -463,27 +463,27 @@ mylist[s : e]。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo listA<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[1, 2, 3, 4]</div>
 <br>
-リストへの要素の追加およびリストからの削除は、関数で行われる。ここにいくつかの<br>
+リストへの項目の追加およびリストからの削除は、関数で行われる。ここにいくつかの<br>
 例がある:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call insert(list, 'a')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 要素 'a' を先頭に追加する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call insert(list, 'a', 3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 要素 'a' を list[3] の前に挿入する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call add(list, &quot;new&quot;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 文字列の要素を末尾に追加する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call add(list, [1, 2])&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; リストを 1 つの新しい要素として<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call insert(list, 'a')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 項目 'a' を先頭に追加する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call insert(list, 'a', 3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 項目 'a' を list[3] の前に挿入する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call add(list, &quot;new&quot;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 文字列の項目を末尾に追加する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call add(list, [1, 2])&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; リストを 1 つの新しい項目として<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 末尾に追加する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call extend(list, [1, 2])&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; さらに 2 つの要素でリストを拡張する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let i = remove(list, 3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 要素 3 を削除する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call extend(list, [1, 2])&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; さらに 2 つの項目でリストを拡張する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let i = remove(list, 3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 項目 3 を削除する<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet list[3]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 同上<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = remove(list, 3, -1)&nbsp;&nbsp;&nbsp;&nbsp;&quot; 要素 3 から最後の要素までを削除する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = remove(list, 3, -1)&nbsp;&nbsp;&nbsp;&nbsp;&quot; 項目 3 から最後の項目までを削除する<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet list[3 : ]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 同上<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call filter(list, 'v:val !~ &quot;x&quot;')&nbsp;&nbsp;&quot; 'x' を含む要素を削除する</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call filter(list, 'v:val !~ &quot;x&quot;')&nbsp;&nbsp;&quot; 'x' を含む項目を削除する</div>
 <br>
-リスト内の要素の順序を変更する:<br>
+リスト内の項目の順序を変更する:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call sort(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リストをアルファベット順にソートする<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call reverse(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 要素の順序を逆にする<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call reverse(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 項目の順序を逆にする<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call uniq(sort(list))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; ソートして重複を削除する</div>
 <br>
 Vim9 script または def メソッドでは、リストの長さをインデックスとして使うこと<br>
-で、新しい要素をリストに追加できる:<br>
+で、新しい項目をリストに追加できる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;vim9script<br>
 &nbsp;&nbsp;&nbsp;&nbsp;var l: list&lt;string&gt;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;l[0] = 'a'<br>
@@ -491,8 +491,8 @@ Vim9 script または def メソッドでは、リストの長さをインデッ
 <br>
 <span class="PreProc">For ループ</span><br>
 <br>
-<a class="Identifier" href="eval.html#:for">:for</a>&nbsp;ループは、リスト、タプル、文字列または Blob の各要素に対してコマンドを<br>
-実行する。変数には各要素が順に設定される。リストでの例:<br>
+<a class="Identifier" href="eval.html#:for">:for</a>&nbsp;ループは、リスト、タプル、文字列または Blob の各項目に対してコマンドを<br>
+実行する。変数には各項目が順に設定される。リストでの例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:for item in mylist<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; call Doit(item)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:endfor</div>
@@ -505,7 +505,7 @@ Vim9 script または def メソッドでは、リストの長さをインデッ
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; let index = index + 1<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:endwhile</div>
 <br>
-リストの各要素を変更したいだけの場合は、<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;関数の方が for ループより簡単<br>
+リストの各項目を変更したいだけの場合は、<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;関数の方が for ループより簡単<br>
 な方法になる。<br>
 <br>
 <a class="Identifier" href="eval.html#:let">:let</a>&nbsp;コマンドと同様に、<a class="Identifier" href="eval.html#:for">:for</a>&nbsp;も変数のリストを受け付ける。これには引数がリス<br>
@@ -514,10 +514,10 @@ Vim9 script または def メソッドでは、リストの長さをインデッ
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; call Doit(lnum, col)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:endfor</div>
 <br>
-これは、リストの各要素に対して&nbsp;<a class="Identifier" href="eval.html#:let">:let</a>&nbsp;コマンドが実行されたように動作する。やは<br>
+これは、リストの各項目に対して&nbsp;<a class="Identifier" href="eval.html#:let">:let</a>&nbsp;コマンドが実行されたように動作する。やは<br>
 り、エラーを避けるために型は同じままでなければならない。<br>
 <br>
-残りの要素をリスト変数に入れることもできる:<br>
+残りの項目をリスト変数に入れることもできる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:for [i, j; rest] in listlist<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; call Doit(i, j)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; if !empty(rest)<br>
@@ -525,7 +525,7 @@ Vim9 script または def メソッドでは、リストの長さをインデッ
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; endif<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:endfor</div>
 <br>
-タプルでは、一度に 1 つのタプルの要素が使われる。<br>
+タプルでは、一度に 1 つのタプルの項目が使われる。<br>
 <br>
 Blob では、一度に 1 バイトが使われる。<br>
 <br>
@@ -540,17 +540,17 @@ Blob では、一度に 1 バイトが使われる。<br>
 リストで役に立つ関数:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let r = call(funcname, list)&nbsp;&nbsp; &quot; 引数リストで関数を呼び出す<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:if empty(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; リストが空かどうかを調べる<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = len(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リスト内の要素の数<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = len(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リスト内の項目の数<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let big = max(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リスト内の最大値<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let small = min(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リスト内の最小値<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let xs = count(list, 'x')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リスト内に 'x' が現れる回数を数える<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let i = index(list, 'x')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; リスト内の最初の 'x' のインデックス<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let lines = getline(1, 10)&nbsp;&nbsp;&nbsp;&nbsp; &quot; バッファから 10 行のテキスト行を得る<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call append('$', lines)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; バッファにテキスト行を追加する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let list = split(&quot;a b c&quot;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 文字列内の要素からリストを作成する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let string = join(list, ', ')&nbsp;&nbsp;&quot; リストの要素から文字列を作成する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let list = split(&quot;a b c&quot;)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 文字列内の項目からリストを作成する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let string = join(list, ', ')&nbsp;&nbsp;&quot; リストの項目から文字列を作成する<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let s = string(list)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; リストの文字列表現<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call map(list, '&quot;&gt;&gt; &quot; .. v:val')&nbsp;&nbsp;&quot; 各要素の先頭に &quot;&gt;&gt; &quot; を追加する</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call map(list, '&quot;&gt;&gt; &quot; .. v:val')&nbsp;&nbsp;&quot; 各項目の先頭に &quot;&gt;&gt; &quot; を追加する</div>
 <br>
 機能の組み合わせで物事を簡単にできることを忘れないこと。例えば、リスト内のすべ<br>
 ての数値を合計するには:<br>
@@ -559,43 +559,43 @@ Blob では、一度に 1 バイトが使われる。<br>
 <span class="PreProc">1.4 タプル</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#tuple" name="tuple">tuple</a>&nbsp;<a class="Constant" href="eval.html#Tuple" name="Tuple">Tuple</a>&nbsp;<a class="Constant" href="eval.html#Tuples" name="Tuples">Tuples</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E1532" name="E1532">E1532</a>&nbsp;<a class="Constant" href="eval.html#E1533" name="E1533">E1533</a><br>
-タプルは要素の順序付きの並びである。要素はどの型でもよい。要素はインデックス番<br>
+タプルは項目の順序付きの並びである。項目はどの型でもよい。項目はインデックス番<br>
 号でアクセスできる。タプルは不変である。<br>
 <br>
-タプルはリストに似ているが、使用するメモリが少なく、要素に対して O(1) の検索時<br>
+タプルはリストに似ているが、使用するメモリが少なく、項目に対して O(1) の検索時<br>
 間を提供する。<br>
 <br>
 <span class="PreProc">タプル作成</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E1526" name="E1526">E1526</a>&nbsp;<a class="Constant" href="eval.html#E1527" name="E1527">E1527</a><br>
-タプルは、括弧の中のコンマで区切られた要素の並びで作成される。例:<br>
+タプルは、括弧の中のコンマで区切られた項目の並びで作成される。例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let mytuple = (1, &quot;two&quot;, 3, &quot;four&quot;)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let tuple = (5,)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let emptytuple = ()</div>
 <br>
-要素には任意の式を使える。タプル内に要素が 1 つだけの場合、その要素の後ろには<br>
+項目には任意の式を使える。タプル内に項目が 1 つだけの場合、その項目の後ろには<br>
 コンマが続かなければならない。<br>
 <br>
-要素にタプルを使うと、タプルのタプルが作成される:<br>
+項目にタプルを使うと、タプルのタプルが作成される:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let nesttuple = ((11, 12), (21, 22), (31, 32))</div>
 <br>
 <br>
 <span class="PreProc">タプルインデックス</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#tuple-index" name="tuple-index">tuple-index</a>&nbsp;<a class="Constant" href="eval.html#E1519" name="E1519">E1519</a><br>
-タプルの要素は、タプルの後ろの角括弧の中にインデックスを置くことでアクセスでき<br>
-る。インデックスは 0 から始まるので、最初の要素のインデックスは 0 である。<br>
+タプルの項目は、タプルの後ろの角括弧の中にインデックスを置くことでアクセスでき<br>
+る。インデックスは 0 から始まるので、最初の項目のインデックスは 0 である。<br>
 <br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mytuple[0]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最初の要素を得る: 1<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mytuple[2]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 3 番目の要素を得る: 3</div>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mytuple[0]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最初の項目を得る: 1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mytuple[2]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 3 番目の項目を得る: 3</div>
 <br>
-結果の要素がタプルであるとき、これを繰り返すことができる:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = nesttuple[0][1]&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最初のタプルの、2 番目の要素を<br>
+結果の項目がタプルであるとき、これを繰り返すことができる:<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = nesttuple[0][1]&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最初のタプルの、2 番目の項目を<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 得る: 12</div>
 <br>
-負のインデックスは末尾から数えられる。インデックス -1 はタプルの最後の要素を、<br>
--2 は最後から 2 番目の要素を指し、以下同様である。<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let last = mytuple[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最後の要素を得る: &quot;four&quot;</div>
+負のインデックスは末尾から数えられる。インデックス -1 はタプルの最後の項目を、<br>
+-2 は最後から 2 番目の項目を指し、以下同様である。<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let last = mytuple[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最後の項目を得る: &quot;four&quot;</div>
 <br>
-無効なインデックスに対するエラーを避けるには、<a class="Identifier" href="builtin.html#get()">get()</a>&nbsp;関数を使う。要素が使用可<br>
+無効なインデックスに対するエラーを避けるには、<a class="Identifier" href="builtin.html#get()">get()</a>&nbsp;関数を使う。項目が使用可<br>
 能でないとき、0 または指定したデフォルト値を返す:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo get(mytuple, idx)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo get(mytuple, idx, &quot;NONE&quot;)</div>
@@ -603,8 +603,8 @@ Blob では、一度に 1 バイトが使われる。<br>
 <br>
 <span class="PreProc">タプル変更</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#tuple-modification" name="tuple-modification">tuple-modification</a><br>
-タプルは不変であり、タプルに要素を追加または削除することはできない。しかし、タ<br>
-プル内のリストおよび辞書の要素は変更できる:<br>
+タプルは不変であり、タプルに項目を追加または削除することはできない。しかし、タ<br>
+プル内のリストおよび辞書の項目は変更できる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let tuple = (1, [2, 3], {'a': 4})<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let tuple[1][0] = 10<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let tuple[2]['a'] = 20</div>
@@ -615,11 +615,11 @@ Blob では、一度に 1 バイトが使われる。<br>
 2 つのタプルは &quot;+&quot; 演算子で連結できる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let longtuple = mytuple + (5, 6)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let longtuple = (5, 6) + mytuple</div>
-要素を先頭または末尾に追加するには、それを () で囲んでタプルにする。その要素の<br>
+項目を先頭または末尾に追加するには、それを () で囲んでタプルにする。その項目の<br>
 後ろにはコンマが続かなければならない。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E1540" name="E1540">E1540</a><br>
-同じ要素型を持つ 2 つの可変長タプルは連結できるが、異なる要素型を持つものは連<br>
+同じ項目型を持つ 2 つの可変長タプルは連結できるが、異なる項目型を持つものは連<br>
 結できない。例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;var a: tuple&lt;...list&lt;number&gt;&gt; = (1, 2)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;var b: tuple&lt;...list&lt;string&gt;&gt; = ('a', 'b')<br>
@@ -637,7 +637,7 @@ Blob では、一度に 1 バイトが使われる。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;var b: tuple&lt;number, ...list&lt;number&gt;&gt; = (3, 4)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;echo a + b&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 許可されない</div>
 <br>
-<span class="Todo">Note</span>&nbsp;タプルは不変であり、タプルに要素を追加または削除することはできないことに<br>
+<span class="Todo">Note</span>&nbsp;タプルは不変であり、タプルに項目を追加または削除することはできないことに<br>
 注意。<br>
 <br>
 <br>
@@ -649,15 +649,15 @@ Blob では、一度に 1 バイトが使われる。<br>
 <br>
 最初のインデックスの省略は 0 と同様である。最後のインデックスの省略は -1 と同<br>
 様である。<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let endtuple = mytuple[2:]&nbsp;&nbsp;&nbsp;&nbsp; &quot; 要素 2 から最後まで: (3, &quot;four&quot;)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let shorttuple = mytuple[2:2]&nbsp;&nbsp;&quot; 1 つの要素のタプル: (3,)<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let endtuple = mytuple[2:]&nbsp;&nbsp;&nbsp;&nbsp; &quot; 項目 2 から最後まで: (3, &quot;four&quot;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let shorttuple = mytuple[2:2]&nbsp;&nbsp;&quot; 1 つの項目のタプル: (3,)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let othertuple = mytuple[:]&nbsp;&nbsp;&nbsp;&nbsp;&quot; タプルのコピーを作る</div>
 <br>
 最後のインデックスは含まれることに注意。排他的なインデックスを使う方を好む場合<br>
 は、<a class="Identifier" href="builtin.html#slice()">slice()</a>&nbsp;関数を使う。<br>
 <br>
-最初のインデックスがタプルの最後の要素を超えている場合、または最後のインデック<br>
-スが最初の要素より前の場合、結果は空のタプルになる。エラーメッセージは出ない。<br>
+最初のインデックスがタプルの最後の項目を超えている場合、または最後のインデック<br>
+スが最初の項目より前の場合、結果は空のタプルになる。エラーメッセージは出ない。<br>
 <br>
 最後のインデックスがタプルの長さ以上の場合、長さから 1 を引いたものが使われる:<br>
 <br>
@@ -678,8 +678,8 @@ mytuple[s : e]。<br>
 <br>
 <br>
 タプルのコピーの作成は&nbsp;<a class="Identifier" href="builtin.html#copy()">copy()</a>&nbsp;関数で行われる。上で説明したように、[:] を使っ<br>
-てもうまくいく。これはタプルの浅いコピーを作る: 例えば、タプル内のリストの要素<br>
-を変更することは、コピーされたタプル内の要素も変更する:<br>
+てもうまくいく。これはタプルの浅いコピーを作る: 例えば、タプル内のリストの項目<br>
+を変更することは、コピーされたタプル内の項目も変更する:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let aa = ([1, 'a'], 2, 3)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let bb = copy(aa)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let aa[0][1] = 'aaa'<br>
@@ -701,7 +701,7 @@ mytuple[s : e]。<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo atuple == btuple</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1<br>
 <br>
-<span class="Todo">Note</span>&nbsp;タプルの比較について: 2 つのタプルは、同じ長さを持ち、すべての要素が &quot;==&quot;<br>
+<span class="Todo">Note</span>&nbsp;タプルの比較について: 2 つのタプルは、同じ長さを持ち、すべての項目が &quot;==&quot;<br>
 を使った場合と同様に等しいと比較される場合、等しいとみなされる。1 つの例外があ<br>
 る: 数値を文字列と比較するとき、それらは異なるとみなされる。変数に &quot;==&quot; を使っ<br>
 た場合のような自動的な型変換はない。例:<br>
@@ -723,12 +723,12 @@ mytuple[s : e]。<br>
 <br>
 <span class="PreProc">タプルアンパック</span><br>
 <br>
-タプルの要素を個別の変数にアンパックするには、リストの要素のように、変数を角括<br>
+タプルの項目を個別の変数にアンパックするには、リストの項目のように、変数を角括<br>
 弧の中に入れる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let [var1, var2] = mytuple</div>
 <br>
-変数の数がタプルの要素の数と一致しないとき、これはエラーになる。タプルからの余<br>
-分な要素を扱うには、&quot;;&quot; および変数名 (そのとき、それはタプル型になる) を追加す<br>
+変数の数がタプルの項目の数と一致しないとき、これはエラーになる。タプルからの余<br>
+分な項目を扱うには、&quot;;&quot; および変数名 (そのとき、それはタプル型になる) を追加す<br>
 る:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let [var1, var2; rest] = mytuple</div>
 <br>
@@ -737,7 +737,7 @@ mytuple[s : e]。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let var2 = mytuple[1]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let rest = mytuple[2:]</div>
 <br>
-ただし、要素が 2 つだけの場合、エラーにはならない。そのとき &quot;rest&quot; は空のタプ<br>
+ただし、項目が 2 つだけの場合、エラーにはならない。そのとき &quot;rest&quot; は空のタプ<br>
 ルになる。<br>
 <br>
 <br>
@@ -747,9 +747,9 @@ mytuple[s : e]。<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let xs = count(tuple, 'x')&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の 'x' の数を数える<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:if empty(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; タプルが空かどうかを調べる<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let i = index(tuple, 'x')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; タプル内の最初の 'x' のインデックス<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = items(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の要素のリスト<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let string = join(tuple, ', ') &quot; タプルの要素から文字列を作成する<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = len(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の要素の数<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = items(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の項目のリスト<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let string = join(tuple, ', ') &quot; タプルの項目から文字列を作成する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = len(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の項目の数<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let big = max(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の最大値<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let small = min(tuple)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプル内の最小値<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let r = repeat(tuple, n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; タプルを n 回繰り返す<br>
@@ -837,8 +837,8 @@ mytuple[s : e]。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; echo &quot;value: &quot; .. v<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:endfor</div>
 <br>
-キーおよび値の両方が欲しい場合は、<a class="Identifier" href="builtin.html#items()">items()</a>&nbsp;関数を使う。それは、各要素がキーお<br>
-よび値の 2 つの要素を持つリストであるリストを返す:<br>
+キーおよび値の両方が欲しい場合は、<a class="Identifier" href="builtin.html#items()">items()</a>&nbsp;関数を使う。それは、各項目がキーお<br>
+よび値の 2 つの項目を持つリストであるリストを返す:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:for [key, value] in items(mydict)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp; echo key .. ': ' .. value<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:endfor</div>
@@ -876,7 +876,7 @@ mytuple[s : e]。<br>
 これは bdict のすべてのエントリで adict を拡張する。重複したキーは adict のエ<br>
 ントリを上書きさせる。省略可能な 3 番目の引数でこれを変更できる。<br>
 <span class="Todo">Note</span>&nbsp;辞書内のエントリの順序は関係ないので、&quot;:echo adict&quot; が adict の古いエント<br>
-リの後ろに bdict の要素を表示することを期待しないことに注意。<br>
+リの後ろに bdict の項目を表示することを期待しないことに注意。<br>
 <br>
 辞書からのエントリの間引きは&nbsp;<a class="Identifier" href="builtin.html#filter()">filter()</a>&nbsp;で行える:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call filter(dict, 'v:val =~ &quot;x&quot;')</div>
@@ -932,12 +932,12 @@ mytuple[s : e]。<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:if has_key(dict, 'foo')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; dict にキー &quot;foo&quot; のエントリが<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; ある場合 TRUE<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:if empty(dict)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; dict が空の場合 TRUE<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = len(dict)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; dict 内の要素の数<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = len(dict)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; dict 内の項目の数<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let big = max(dict)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; dict 内の最大値<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let small = min(dict)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; dict 内の最小値<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let xs = count(dict, 'x')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; dict 内に 'x' が現れる回数を数える<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let s = string(dict)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; dict の文字列表現<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call map(dict, '&quot;&gt;&gt; &quot; .. v:val')&nbsp;&nbsp;&quot; 各要素の先頭に &quot;&gt;&gt; &quot; を追加する</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:call map(dict, '&quot;&gt;&gt; &quot; .. v:val')&nbsp;&nbsp;&quot; 各項目の先頭に &quot;&gt;&gt; &quot; を追加する</div>
 <br>
 <br>
 <span class="PreProc">1.6 Blob</span><br>
@@ -977,7 +977,7 @@ Blob 内のバイトは、Blob の後ろの角括弧の中にインデックス�
 を、-2 は最後から 2 番目のバイトを指し、以下同様である。<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let last = myblob[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最後のバイトを得る: 0x33</div>
 <br>
-無効なインデックスに対するエラーを避けるには、<a class="Identifier" href="builtin.html#get()">get()</a>&nbsp;関数を使う。要素が使用可<br>
+無効なインデックスに対するエラーを避けるには、<a class="Identifier" href="builtin.html#get()">get()</a>&nbsp;関数を使う。項目が使用可<br>
 能でないとき、-1 または指定したデフォルト値を返す:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo get(myblob, idx)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:echo get(myblob, idx, 999)</div>
@@ -1017,7 +1017,7 @@ Blob の一部は、角括弧の中にコロンで区切った最初および最
 <br>
 最初のインデックスの省略は 0 と同様である。最後のインデックスの省略は -1 と同<br>
 様である。<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let endblob = myblob[2:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 要素 2 から最後まで: 0z2233<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let endblob = myblob[2:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 項目 2 から最後まで: 0z2233<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let shortblob = myblob[2:2]&nbsp;&nbsp;&nbsp;&nbsp;&quot; 1 バイトの Blob: 0z22<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let otherblob = myblob[:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; Blob のコピーを作る</div>
 <br>
@@ -1047,7 +1047,7 @@ Blob の一部を変更するには、変更する最初および最後のバイ
 の範囲と同じ数のバイトを持たなければならない:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let blob[3:5] = 0z334455</div>
 <br>
-Blob にその場で要素を追加するには、<a class="Identifier" href="eval.html#:let+=">:let+=</a>&nbsp;または&nbsp;<a class="Identifier" href="builtin.html#extend()">extend()</a><br>
+Blob にその場で項目を追加するには、<a class="Identifier" href="eval.html#:let+=">:let+=</a>&nbsp;または&nbsp;<a class="Identifier" href="builtin.html#extend()">extend()</a><br>
 (<a class="Identifier" href="eval.html#blob-concatenation">blob-concatenation</a>) を使うことができる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let blobA = 0z1122<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let blobA += 0z3344<br>
@@ -1171,7 +1171,7 @@ MY_VAR_6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <br>
 <a class="Identifier" href="eval.html#expr10">expr10</a>&nbsp;&nbsp;expr11<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expr10[expr1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列のバイト、または&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の要素<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の項目<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expr10[expr1 : expr1]&nbsp;&nbsp; 文字列の部分文字列または&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;のサブリスト<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;のスライス<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expr10.name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;のエントリ<br>
@@ -1349,13 +1349,13 @@ expr5&nbsp;<span class="Special">{cmp}</span>&nbsp;expr5<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E691" name="E691">E691</a>&nbsp;<a class="Constant" href="eval.html#E692" name="E692">E692</a>&nbsp;<a class="Constant" href="eval.html#E1517" name="E1517">E1517</a>&nbsp;<a class="Constant" href="eval.html#E1518" name="E1518">E1518</a><br>
 <a class="Identifier" href="eval.html#List">List</a>&nbsp;は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;とだけ比較でき、&quot;等しい&quot;、&quot;等しくない&quot;、&quot;is&quot; および &quot;isnot&quot;<br>
 だけが使える。これはリストの値を再帰的に比較する。大文字小文字を無視するとは、<br>
-要素の値を比較するときに大文字小文字が無視されることを意味する。<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;にも同<br>
+項目の値を比較するときに大文字小文字が無視されることを意味する。<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;にも同<br>
 じことが当てはまる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E735" name="E735">E735</a>&nbsp;<a class="Constant" href="eval.html#E736" name="E736">E736</a><br>
 <a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;は&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;とだけ比較でき、&quot;等しい&quot;、&quot;等しくない&quot;、&quot;is&quot; およ<br>
 び &quot;isnot&quot; だけが使える。これは&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;のキー/値を再帰的に比較する。大文<br>
-字小文字を無視するとは、要素の値を比較するときに大文字小文字が無視されることを<br>
+字小文字を無視するとは、項目の値を比較するときに大文字小文字が無視されることを<br>
 意味する。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E694" name="E694">E694</a><br>
@@ -1547,7 +1547,7 @@ expr10&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n
 評価は常に左から右へ行われる。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#expr-[]" name="expr-[]">expr-[]</a>&nbsp;<a class="Constant" href="eval.html#E111" name="E111">E111</a><br>
-expr10[expr1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列または&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の要素<br>
+expr10[expr1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列または&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の項目<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E909" name="E909">E909</a>&nbsp;<a class="Constant" href="eval.html#subscript" name="subscript">subscript</a>&nbsp;<a class="Constant" href="eval.html#E1062" name="E1062">E1062</a><br>
 旧来の Vim script では:<br>
 expr10 が数値または文字列の場合、これは expr10 からの expr1 番目の 1 バイトを<br>
@@ -1569,10 +1569,10 @@ expr10 が数値または文字列の場合、これは expr10 からの expr1 �
 -&nbsp;<a class="Comment" href="vim9.html#:def">:def</a>&nbsp;関数内でインデックスを使って文字列への代入または変更を試みることは<br>
 &nbsp;&nbsp;<a class="Identifier" href="vim9.html#E1148">E1148</a>&nbsp;になる。<br>
 <br>
-expr10 が&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;の場合、これはインデックス expr1 の要素になる。可能なインデッ<br>
+expr10 が&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;の場合、これはインデックス expr1 の項目になる。可能なインデッ<br>
 クス値については&nbsp;<a class="Identifier" href="eval.html#list-index">list-index</a>&nbsp;を参照。インデックスが範囲外の場合、これはエラー<br>
 になる。例:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mylist[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最後の要素を得る</div>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let item = mylist[-1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 最後の項目を得る</div>
 <br>
 一般的に、<a class="Identifier" href="eval.html#List">List</a>&nbsp;のインデックスが&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;の長さ以上の場合、または&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;の長<br>
 さより負の方向に大きい場合、これはエラーになる。<br>
@@ -1594,7 +1594,7 @@ Vim9 script では、インデックスは文字インデックスであり、�
 インデックスを使うには&nbsp;<a class="Identifier" href="builtin.html#strpart()">strpart()</a>&nbsp;を使う。合成文字を含まずに文字インデックス<br>
 を使うには&nbsp;<a class="Identifier" href="builtin.html#strcharpart()">strcharpart()</a>&nbsp;を使う。<br>
 <br>
-インデックス expr1b の要素は含まれる。つまり包含的である。排他的なインデックス<br>
+インデックス expr1b の項目は含まれる。つまり包含的である。排他的なインデックス<br>
 には&nbsp;<a class="Identifier" href="builtin.html#slice()">slice()</a>&nbsp;関数を使う。<br>
 <br>
 expr1a が省略された場合、0 が使われる。expr1b が省略された場合、文字列の長さか<br>
@@ -1617,8 +1617,8 @@ expr1a が省略された場合、0 が使われる。expr1b が省略された�
 expr10 が&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;の場合、これはインデックス expr1a および expr1b で示される要<br>
 素を持つ新しい&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;になる。これは、すぐ上で説明した文字列の場合と同様に動作<br>
 する。以下の&nbsp;<a class="Identifier" href="eval.html#sublist">sublist</a>&nbsp;も参照。例:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = mylist[:3]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最初の 4 つの要素<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = mylist[4:4]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 1 つの要素のリスト<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = mylist[:3]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot; 最初の 4 つの項目<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = mylist[4:4]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 1 つの項目のリスト<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let l = mylist[:]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; リストの浅いコピー</div>
 <a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;のスライスは&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;のスライスと同様である。<br>
 <br>
@@ -2250,7 +2250,7 @@ Vim が実行されている限り有効なままである。これはカウン�
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:argv" name="v:argv">v:argv</a>&nbsp;<a class="Constant" href="eval.html#argv-variable" name="argv-variable">argv-variable</a><br>
 v:argv&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vim の起動時に与えられたコマンドライン引数。これは文字列のリス<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;トである。最初の要素は Vim のコマンドである。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;トである。最初の項目は Vim のコマンドである。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;フルパスでのコマンドについては&nbsp;<a class="Identifier" href="eval.html#v:progpath">v:progpath</a>&nbsp;を参照。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:beval_col" name="v:beval_col">v:beval_col</a>&nbsp;<a class="Constant" href="eval.html#beval_col-variable" name="beval_col-variable">beval_col-variable</a><br>
@@ -2456,8 +2456,8 @@ v:errmsg&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;最後に発生したエ
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:errors" name="v:errors">v:errors</a>&nbsp;<a class="Constant" href="eval.html#errors-variable" name="errors-variable">errors-variable</a>&nbsp;<a class="Constant" href="eval.html#assert-return" name="assert-return">assert-return</a><br>
 v:errors&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="testing.html#assert_true()">assert_true()</a>&nbsp;などの assert 関数によって見つかったエラー。こ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;れは文字列のリストである。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert 関数は、assert が失敗したときに要素を追加する。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;戻り値はこれを示す: v:errors に要素が追加された場合は 1 が返さ<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assert 関数は、assert が失敗したときに項目を追加する。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;戻り値はこれを示す: v:errors に項目が追加された場合は 1 が返さ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;れ、そうでない場合は 0 が返される。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;古い結果を削除するには、それを空にする:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let v:errors = []</div>
@@ -2601,7 +2601,7 @@ v:insertmode&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="autocmd.html#Ins
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 仮想置換モード<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:key" name="v:key">v:key</a>&nbsp;<a class="Constant" href="eval.html#key-variable" name="key-variable">key-variable</a><br>
-v:key&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の現在の要素のキー。<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;および&nbsp;<a class="Identifier" href="builtin.html#filter()">filter()</a>&nbsp;で<br>
+v:key&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の現在の項目のキー。<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;および&nbsp;<a class="Identifier" href="builtin.html#filter()">filter()</a>&nbsp;で<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;使われる式を評価している間だけ有効。読み込み専用。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:lang" name="v:lang">v:lang</a>&nbsp;<a class="Constant" href="eval.html#lang-variable" name="lang-variable">lang-variable</a><br>
@@ -2651,7 +2651,7 @@ v:mouse_col&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="builtin.htm
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;リックが無かった場合、値は 0 である。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:none" name="v:none">v:none</a>&nbsp;<a class="Constant" href="eval.html#none-variable" name="none-variable">none-variable</a>&nbsp;<a class="Constant" href="eval.html#None" name="None">None</a><br>
-v:none&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;空文字列。JSON に空の要素を入れるために使われる。<br>
+v:none&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;空文字列。JSON に空の項目を入れるために使われる。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="builtin.html#json_encode()">json_encode()</a>&nbsp;を参照。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これは、既定値を使うための関数の引数として使うこともできる。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="userfunc.html#none-function_argument">none-function_argument</a>&nbsp;を参照。<br>
@@ -3017,7 +3017,7 @@ v:true&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;値が 1 の�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ためである。読み込み専用。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#Vim9">Vim9</a>&nbsp;script では、ブール型を持つ &quot;true&quot; を使える。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:val" name="v:val">v:val</a>&nbsp;<a class="Constant" href="eval.html#val-variable" name="val-variable">val-variable</a><br>
-v:val&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の現在の要素の値。<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;および<br>
+v:val&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の現在の項目の値。<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;および<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="builtin.html#filter()">filter()</a>&nbsp;で使われる式を評価している間だけ有効。読み込み専用。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#v:version" name="v:version">v:version</a>&nbsp;<a class="Constant" href="eval.html#version-variable" name="version-variable">version-variable</a><br>
@@ -3161,11 +3161,11 @@ Vim はこれに出会うと、波括弧の中の式を評価し、それを式�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;場合、それは作成される。<br>
 <br>
 :let&nbsp;<span class="Special">{var-name}</span>[<span class="Special">{idx}</span>] =&nbsp;<span class="Special">{expr1}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E689" name="E689">E689</a>&nbsp;<a class="Constant" href="eval.html#E1141" name="E1141">E1141</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;リストの要素に式&nbsp;<span class="Special">{expr1}</span>&nbsp;の結果を設定する。<span class="Special">{var-name}</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;リストの項目に式&nbsp;<span class="Special">{expr1}</span>&nbsp;の結果を設定する。<span class="Special">{var-name}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;はリストを参照していなければならず、<span class="Special">{idx}</span>&nbsp;はそのリスト<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の有効なインデックスでなければならない。入れ子のリスト<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;に対しては、インデックスを繰り返すことができる。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これは&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;に要素を追加するのには使えない。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これは&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;に項目を追加するのには使えない。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これは String のバイトを設定するのには使えない。それ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;は、このようにできる:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let var = var[0:2] .. 'X' .. var[4:]</div>
@@ -3174,13 +3174,13 @@ Vim はこれに出会うと、波括弧の中の式を評価し、それを式�
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E711" name="E711">E711</a>&nbsp;<a class="Constant" href="eval.html#E719" name="E719">E719</a>&nbsp;<a class="Constant" href="eval.html#E1165" name="E1165">E1165</a>&nbsp;<a class="Constant" href="eval.html#E1166" name="E1166">E1166</a>&nbsp;<a class="Constant" href="eval.html#E1183" name="E1183">E1183</a><br>
 :let&nbsp;<span class="Special">{var-name}</span>[<span class="Special">{idx1}</span>:<span class="Special">{idx2}</span>] =&nbsp;<span class="Special">{expr1}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E708" name="E708">E708</a>&nbsp;<a class="Constant" href="eval.html#E709" name="E709">E709</a>&nbsp;<a class="Constant" href="eval.html#E710" name="E710">E710</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;内の一連の要素に式&nbsp;<span class="Special">{expr1}</span>&nbsp;の結果を設定する。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{expr1}</span>&nbsp;は正しい数の要素を持つリストでなければならな<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;内の一連の項目に式&nbsp;<span class="Special">{expr1}</span>&nbsp;の結果を設定する。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{expr1}</span>&nbsp;は正しい数の項目を持つリストでなければならな<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;い。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{idx1}</span>&nbsp;は省略でき、代わりに 0 が使われる。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{idx2}</span>&nbsp;は省略でき、リストの最後を意味する。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;選択された要素の範囲が部分的にリストの最後を越えている<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;場合、要素が追加される。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;選択された項目の範囲が部分的にリストの最後を越えている<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;場合、項目が追加される。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#:let+=" name=":let+=">:let+=</a>&nbsp;<a class="Constant" href="eval.html#:let-=" name=":let-=">:let-=</a>&nbsp;<a class="Constant" href="eval.html#:letstar=" name=":letstar=">:letstar=</a>&nbsp;<a class="Constant" href="eval.html#:let/=" name=":let/=">:let/=</a>&nbsp;&nbsp;<a class="Constant" href="eval.html#:let%=" name=":let%=">:let%=</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#:let.=" name=":let.=">:let.=</a>&nbsp;<a class="Constant" href="eval.html#:let..=" name=":let..=">:let..=</a>&nbsp;<a class="Constant" href="eval.html#E734" name="E734">E734</a>&nbsp;<a class="Constant" href="eval.html#E985" name="E985">E985</a>&nbsp;<a class="Constant" href="eval.html#E1019" name="E1019">E1019</a><br>
@@ -3285,9 +3285,9 @@ Vim はこれに出会うと、波括弧の中の式を評価し、それを式�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E1093" name="E1093">E1093</a>&nbsp;<a class="Constant" href="eval.html#E1537" name="E1537">E1537</a>&nbsp;<a class="Constant" href="eval.html#E1538" name="E1538">E1538</a>&nbsp;<a class="Constant" href="eval.html#E1535" name="E1535">E1535</a><br>
 :let [<span class="Special">{name1}</span>,&nbsp;<span class="Special">{name2}</span>, ...] =&nbsp;<span class="Special">{expr1}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#:let-unpack" name=":let-unpack">:let-unpack</a>&nbsp;<a class="Constant" href="eval.html#E687" name="E687">E687</a>&nbsp;<a class="Constant" href="eval.html#E688" name="E688">E688</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{expr1}</span>&nbsp;は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;と評価されなければな<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;らない。リストまたはタプルの最初の要素が&nbsp;<span class="Special">{name1}</span>&nbsp;に、2<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;番目の要素が&nbsp;<span class="Special">{name2}</span>&nbsp;に、などと代入される。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;名前の数は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の要素の数と一致しな<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;らない。リストまたはタプルの最初の項目が&nbsp;<span class="Special">{name1}</span>&nbsp;に、2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;番目の項目が&nbsp;<span class="Special">{name2}</span>&nbsp;に、などと代入される。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;名前の数は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の項目の数と一致しな<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ければならない。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;各名前は、上で述べた &quot;:let&quot; コマンドの項目のどれかにす<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ることができる。<br>
@@ -3309,16 +3309,16 @@ Vim はこれに出会うと、波括弧の中の式を評価し、それを式�
 :let [<span class="Special">{name1}</span>,&nbsp;<span class="Special">{name2}</span>, ...] %=&nbsp;<span class="Special">{expr1}</span><br>
 :let [<span class="Special">{name1}</span>,&nbsp;<span class="Special">{name2}</span>, ...] .=&nbsp;<span class="Special">{expr1}</span><br>
 :let [<span class="Special">{name1}</span>,&nbsp;<span class="Special">{name2}</span>, ...] ..=&nbsp;<span class="Special">{expr1}</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記と同様だが、<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の各要素に対して<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記と同様だが、<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;の各項目に対して<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;値を加算、減算、乗算、除算、剰余、または追加する。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment">.=</span>&nbsp;は Vim script バージョン 2 以降ではサポートされて<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;いない。<a class="Identifier" href="eval.html#vimscript-version">vimscript-version</a>&nbsp;を参照。<br>
 <br>
 :let [<span class="Special">{name}</span>, ..., ;&nbsp;<span class="Special">{lastname}</span>] =&nbsp;<span class="Special">{expr1}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E452" name="E452">E452</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記の&nbsp;<a class="Identifier" href="eval.html#:let-unpack">:let-unpack</a>&nbsp;と同様だが、<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;は名前の数より多くの要素を持っていてもよい。残りの要素<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;は名前の数より多くの項目を持っていてもよい。残りの項目<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;のリストまたはタプルが&nbsp;<span class="Special">{lastname}</span>&nbsp;に代入される。残りの<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;要素が無い場合、<span class="Special">{lastname}</span>&nbsp;は空のリストまたはタプルに<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;項目が無い場合、<span class="Special">{lastname}</span>&nbsp;は空のリストまたはタプルに<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;設定される。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:let [a, b; rest] = [&quot;aval&quot;, &quot;bval&quot;, 3, 4]<br>
@@ -3328,7 +3328,7 @@ Vim はこれに出会うと、波括弧の中の式を評価し、それを式�
 :let [<span class="Special">{name}</span>, ..., ;&nbsp;<span class="Special">{lastname}</span>] -=&nbsp;<span class="Special">{expr1}</span><br>
 :let [<span class="Special">{name}</span>, ..., ;&nbsp;<span class="Special">{lastname}</span>] .=&nbsp;<span class="Special">{expr1}</span><br>
 :let [<span class="Special">{name}</span>, ..., ;&nbsp;<span class="Special">{lastname}</span>] ..=&nbsp;<span class="Special">{expr1}</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記と同様だが、<a class="Identifier" href="eval.html#List">List</a>&nbsp;の各要素に対して値を加算/減算/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記と同様だが、<a class="Identifier" href="eval.html#List">List</a>&nbsp;の各項目に対して値を加算/減算/<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;追加する。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment">.=</span>&nbsp;は Vim script バージョン 2 以降ではサポートされて<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;いない。<a class="Identifier" href="eval.html#vimscript-version">vimscript-version</a>&nbsp;を参照。<br>
@@ -3437,14 +3437,14 @@ text...<br>
 :unl[et][!]&nbsp;<span class="Special">{name}</span>&nbsp;...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#:unlet" name=":unlet">:unlet</a>&nbsp;<a class="Constant" href="eval.html#:unl" name=":unl">:unl</a>&nbsp;<a class="Constant" href="eval.html#E108" name="E108">E108</a>&nbsp;<a class="Constant" href="eval.html#E795" name="E795">E795</a>&nbsp;<a class="Constant" href="eval.html#E1081" name="E1081">E1081</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;内部変数&nbsp;<span class="Special">{name}</span>&nbsp;を削除する。複数の変数名を指定でき、そ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;れらはすべて削除される。名前は&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の要素であってもよい。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の項目であってもよい。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[!] を付けると、存在しない変数に対してエラーメッセージ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;が出ない。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;から 1 つ以上の要素を削除できる:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet list[3]&nbsp;&nbsp;&nbsp;&nbsp;&quot; 4 番目の要素を削除する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;から 1 つ以上の項目を削除できる:<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet list[3]&nbsp;&nbsp;&nbsp;&nbsp;&quot; 4 番目の項目を削除する<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet list[3:]&nbsp;&nbsp; &quot; 4 番目から最後までの<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 要素を削除する</div>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;からは、一度に 1 つの要素を削除できる:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot; 項目を削除する</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;からは、一度に 1 つの項目を削除できる:<br>
 <br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet dict['two']<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:unlet dict.two</div>
@@ -3481,7 +3481,7 @@ text...<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">NOTE:</span>&nbsp;Vim9 script では&nbsp;<a class="Comment" href="eval.html#:const">:const</a>&nbsp;は異なる動作をする。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#vim9-declaration">vim9-declaration</a>&nbsp;および&nbsp;<a class="Identifier" href="vim9.html#vim9-const">vim9-const</a>&nbsp;を参照。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これは、変数が変更されないことを確かめたい場合に有用で<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ある。値がリストまたは辞書のリテラルの場合、その要素も<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ある。値がリストまたは辞書のリテラルの場合、その項目も<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;変更できない:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const ll = [1, 2, 3]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let ll[1] = 5&nbsp;&nbsp;&quot; エラー!</div>
@@ -3523,12 +3523,12 @@ text...<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 変数&nbsp;<span class="Special">{name}</span>&nbsp;をロックするが、その値は<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ロックしない。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;または<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;自体をロックし、要素を追<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;自体をロックし、項目を追<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;加または削除できないが、それらの値はま<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;だ変更できる。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 値もロックし、要素を変更できない。要素<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 値もロックし、項目を変更できない。項目<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;が&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;または<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の場合、要素を追加または<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の場合、項目を追加または<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;削除できないが、値はまだ変更できる。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2 と同様だが、<a class="Identifier" href="eval.html#List">List</a>&nbsp;/&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;/<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Dictionary">Dictionary</a>&nbsp;の中の&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;/&nbsp;<a class="Identifier" href="eval.html#Tuple">Tuple</a>&nbsp;/<br>
@@ -3636,25 +3636,25 @@ text...<br>
 <br>
 :for&nbsp;<span class="Special">{var}</span>&nbsp;in&nbsp;<span class="Special">{object}</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#:for" name=":for">:for</a>&nbsp;<a class="Constant" href="eval.html#E690" name="E690">E690</a>&nbsp;<a class="Constant" href="eval.html#E732" name="E732">E732</a><br>
 :endfo[r]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#:endfo" name=":endfo">:endfo</a>&nbsp;<a class="Constant" href="eval.html#:endfor" name=":endfor">:endfor</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{object}</span>&nbsp;の各要素に対して、<a class="Comment" href="eval.html#:for">:for</a>&nbsp;と&nbsp;<a class="Comment" href="eval.html#:endfor">:endfor</a>&nbsp;の間の<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{object}</span>&nbsp;の各項目に対して、<a class="Comment" href="eval.html#:for">:for</a>&nbsp;と&nbsp;<a class="Comment" href="eval.html#:endfor">:endfor</a>&nbsp;の間の<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;コマンドを繰り返す。<span class="Special">{object}</span>&nbsp;は&nbsp;<a class="Identifier" href="eval.html#List">List</a>、<a class="Identifier" href="eval.html#Tuple">Tuple</a>、<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Blob">Blob</a>&nbsp;または&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;にすることができる。&nbsp;<a class="Constant" href="eval.html#E1177" name="E1177">E1177</a><br>
 <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;変数&nbsp;<span class="Special">{var}</span>&nbsp;には各要素の値が設定される。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;変数&nbsp;<span class="Special">{var}</span>&nbsp;には各項目の値が設定される。<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#Vim9">Vim9</a>&nbsp;script では、ループ変数は、グローバル/ウィンド<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ウ/タブ/バッファ変数である場合を除いて、まだ宣言されて<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;いてはならない。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ループ内のコマンドに対してエラーが検出された場合、実行<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;は&nbsp;<a class="Comment" href="eval.html#:endfor">endfor</a>&nbsp;の後から続けられる。ループ内で&nbsp;<span class="Special">{object}</span>&nbsp;を<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;変更すると、どの要素が使われるかに影響する。これが望ま<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;変更すると、どの項目が使われるかに影響する。これが望ま<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;しくない場合は、コピーを作ること:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:for item in copy(mylist)</div>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{object}</span>&nbsp;が&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;で、コピーを作らない場合、旧来のス<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;クリプトでは、Vim は現在の要素でコマンドを実行する前<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;に、<a class="Identifier" href="eval.html#List">List</a>&nbsp;内の次の要素への参照を保存する。したがって、<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;現在の要素は影響なく削除できる。それより後の要素を削除<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;クリプトでは、Vim は現在の項目でコマンドを実行する前<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;に、<a class="Identifier" href="eval.html#List">List</a>&nbsp;内の次の項目への参照を保存する。したがって、<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;現在の項目は影響なく削除できる。それより後の項目を削除<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;すると、それは見つからなくなる。したがって、以下の例は<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;動作する (<a class="Identifier" href="eval.html#List">List</a>&nbsp;を空にする非効率な方法):<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for item in mylist<br>
@@ -3662,15 +3662,15 @@ text...<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;endfor</div>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">Note</span>&nbsp;<a class="Identifier" href="eval.html#List">List</a>&nbsp;の並べ替え (例えば sort() または reverse()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;で) は予期しない影響を及ぼすことがあることに注意。<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#Vim9">Vim9</a>&nbsp;script では、インデックスが使われる。現在の要素<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;より前の要素が削除された場合、次の要素はスキップされ<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#Vim9">Vim9</a>&nbsp;script では、インデックスが使われる。現在の項目<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;より前の項目が削除された場合、次の項目はスキップされ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;る。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{object}</span>&nbsp;が&nbsp;<a class="Identifier" href="eval.html#Blob">Blob</a>&nbsp;の場合、Vim は反復するために常にコ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ピーを作る。<a class="Identifier" href="eval.html#List">List</a>&nbsp;の場合とは異なり、<a class="Identifier" href="eval.html#Blob">Blob</a>&nbsp;を変更して<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;も反復には影響しない。<br>
 <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{object}</span>&nbsp;が&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;の場合、各要素は、1 文字に任意の<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">{object}</span>&nbsp;が&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;の場合、各項目は、1 文字に任意の<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;結合文字を加えた文字列である。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="vim9.html#Vim9">Vim9</a>&nbsp;script では、スクリプトの読みやすさを向上させる<br>
@@ -3678,8 +3678,8 @@ text...<br>
 <br>
 :for [<span class="Special">{var1}</span>,&nbsp;<span class="Special">{var2}</span>, ...] in&nbsp;<span class="Special">{listlist}</span><br>
 :endfo[r]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="eval.html#E1140" name="E1140">E1140</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記の&nbsp;<a class="Comment" href="eval.html#:for">:for</a>&nbsp;と同様だが、<span class="Special">{listlist}</span>&nbsp;の各要素はリスト<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;でなければならず、その各要素が&nbsp;<span class="Special">{var1}</span>、<span class="Special">{var2}</span>&nbsp;などに代<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;上記の&nbsp;<a class="Comment" href="eval.html#:for">:for</a>&nbsp;と同様だが、<span class="Special">{listlist}</span>&nbsp;の各項目はリスト<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;でなければならず、その各項目が&nbsp;<span class="Special">{var1}</span>、<span class="Special">{var2}</span>&nbsp;などに代<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;入される。例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:for [lnum, col] in [[1, 3], [2, 5], [3, 8]]<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :echo getline(lnum)[col]<br>

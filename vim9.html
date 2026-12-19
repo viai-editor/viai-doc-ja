@@ -1428,20 +1428,20 @@ Vim9 script では、<a class="Comment" href="builtin.html#exists()">exists()</a
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9.html#vim9-unpack-ignore" name="vim9-unpack-ignore">vim9-unpack-ignore</a><br>
 アンパック代入 (分割代入) では、関数の引数を無視できるのと同様に、アンダースコ<br>
-アを使ってリストの要素を無視できる:<br>
+アを使ってリストの項目を無視できる:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;<span class="Normal">theList</span>:&nbsp;<span class="Type">list&lt;string&gt;</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">[</span><span class="Constant">'A'</span>,&nbsp;<span class="Constant">'M'</span>,&nbsp;<span class="Constant">'Z'</span><span class="Special">]</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;[<span class="Normal">first</span>,&nbsp;<span class="Normal">_</span>,&nbsp;<span class="Normal">last</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Normal">theList</span>&nbsp;&nbsp;<span class="Comment"># 2 番目の要素を無視する</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;[<span class="Normal">first</span>,&nbsp;<span class="Normal">_</span>,&nbsp;<span class="Normal">last</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Normal">theList</span>&nbsp;&nbsp;<span class="Comment"># 2 番目の項目を無視する</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">$&quot;</span><span class="Special">{</span><span class="Normal">first</span><span class="Special">}</span><span class="Constant">&nbsp;to&nbsp;</span><span class="Special">{</span><span class="Normal">last</span><span class="Special">}</span><span class="Constant">&quot;</span><br>
 <br>
-残りの要素を全て無視するには、&quot;; _&quot; を使う:<br>
+残りの項目を全て無視するには、&quot;; _&quot; を使う:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">def</span>&nbsp;GetNameCountry<span class="Special">()</span>:&nbsp;<span class="Type">list&lt;string&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">return</span>&nbsp;<span class="Special">[</span><span class="Constant">'Kamoga'</span>,&nbsp;<span class="Constant">'Kibaale'</span>,&nbsp;<span class="Constant">'Uganda'</span>,&nbsp;<span class="Constant">'9'</span>,&nbsp;<span class="Constant">'M'</span><span class="Special">]</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">enddef</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># アンパックする。2 番目および 3 番目より後の全ての要素を無視する:</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># アンパックする。2 番目および 3 番目より後の全ての項目を無視する:</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;[<span class="Normal">name</span>,&nbsp;<span class="Normal">_</span>,&nbsp;<span class="Normal">country</span>;&nbsp;<span class="Normal">_</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Normal">GetNameCountry</span><span class="Special">()</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">$&quot;</span><span class="Special">{</span><span class="Normal">name</span><span class="Special">}</span><span class="Constant">&nbsp;lives in&nbsp;</span><span class="Special">{</span><span class="Normal">country</span><span class="Special">}</span><span class="Constant">&quot;</span><br>
 <br>
@@ -1457,8 +1457,8 @@ Vim9 script では、<a class="Comment" href="builtin.html#exists()">exists()</a
 言する方が、通常は理解しやすい。<br>
 <br>
 宣言された型を持たない変数の型は、それが得る値の型である。&quot;;&quot; の後の変数は残り<br>
-の要素を得る: リストの場合、これは同じメンバー型のリストであり、タプルの場合、<br>
-これは残りの要素の型のタプルである:<br>
+の項目を得る: リストの場合、これは同じメンバー型のリストであり、タプルの場合、<br>
+これは残りの項目の型のタプルである:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;[<span class="Normal">v1</span>;&nbsp;<span class="Normal">v2</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">[</span><span class="Constant">8</span>,&nbsp;<span class="Constant">9</span>,&nbsp;<span class="Constant">10</span><span class="Special">]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># v2 は型 list&lt;number&gt; を持つ</span><br>
@@ -1469,7 +1469,7 @@ Vim9 script では、<a class="Comment" href="builtin.html#exists()">exists()</a
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">$&quot;</span><span class="Special">{</span><span class="Normal">v3</span><span class="Statement">-&gt;</span><span class="Identifier">printf</span><span class="Special">(</span><span class="Constant">'%12S'</span><span class="Special">)</span><span class="Special">}</span><span class="Constant">&nbsp;&nbsp;</span><span class="Special">{</span><span class="Normal">v3</span><span class="Statement">-&gt;</span><span class="Identifier">typename</span><span class="Special">()</span><span class="Special">}</span><span class="Constant">&quot;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">$&quot;</span><span class="Special">{</span><span class="Normal">v4</span><span class="Statement">-&gt;</span><span class="Identifier">printf</span><span class="Special">(</span><span class="Constant">'%12S'</span><span class="Special">)</span><span class="Special">}</span><span class="Constant">&nbsp;&nbsp;</span><span class="Special">{</span><span class="Normal">v4</span><span class="Statement">-&gt;</span><span class="Identifier">typename</span><span class="Special">()</span><span class="Special">}</span><span class="Constant">&quot;</span><br>
 <br>
-値が型 &quot;any&quot; を持つ時、要素の型は分からず、全ての変数は型 &quot;any&quot; を得る。<br>
+値が型 &quot;any&quot; を持つ時、項目の型は分からず、全ての変数は型 &quot;any&quot; を得る。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9.html#E1163" name="E1163">E1163</a><br>
 アンパックする時、型の不一致は E1163 が発生する。例えば、組み込み関数<br>
@@ -1533,7 +1533,7 @@ Vim9 script では、<a class="Comment" href="builtin.html#exists()">exists()</a
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">final</span>&nbsp;<span class="Normal">ln</span>:&nbsp;<span class="Type">list&lt;number&gt;</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">[</span><span class="Constant">7</span><span class="Special">]</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">ln</span>[<span class="Constant">1</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Constant">9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># リストに要素を追加する (:final では問題ない)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">ln</span>[<span class="Constant">1</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Constant">9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># リストに項目を追加する (:final では問題ない)</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">ln</span><span class="Statement">-&gt;</span><span class="Identifier">add</span><span class="Special">(</span><span class="Constant">10</span><span class="Special">)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># リストに追加する別の方法</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">ln</span><span class="Statement">-&gt;</span><span class="Identifier">extend</span><span class="Special">(</span><span class="Special">[</span><span class="Constant">11</span>,&nbsp;<span class="Constant">12</span><span class="Special">]</span><span class="Special">)</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># リストでリストを拡張する</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">ln</span>[<span class="Constant">0</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Constant">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># 値の変更も問題ない</span><br>
@@ -1541,7 +1541,7 @@ Vim9 script では、<a class="Comment" href="builtin.html#exists()">exists()</a
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">final</span>&nbsp;<span class="Normal">f1125</span>:&nbsp;<span class="Type">list&lt;</span><span class="Type">any</span><span class="Type">&gt;</span>&nbsp;&nbsp;<span class="Comment"># E1125: Final requires a value</span><br>
 <br>
 定数は値自体にのみ適用され、それが参照するものには適用されない。<br>
-&quot;females&quot; リスト内のものを除き、全ての要素が定数/ロックされていることを示す例:<br>
+&quot;females&quot; リスト内のものを除き、全ての項目が定数/ロックされていることを示す例:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">final</span>&nbsp;<span class="Normal">females</span>:&nbsp;<span class="Type">list&lt;string&gt;</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">[</span><span class="Constant">'Martha'</span><span class="Special">]</span><br>
@@ -1803,7 +1803,7 @@ Vim9 script のラムダは、引数および/または戻り値に厳密に型�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echowindow</span>&nbsp;<span class="Constant">$&quot;Your choice was&nbsp;</span><span class="Special">{</span><span class="Normal">fruit</span><span class="Special">}</span><span class="Constant">&quot;</span><br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">Note:</span>&nbsp;&quot;..._&quot; が無いと、関数は失敗する。<a class="Identifier" href="builtin.html#input()">input()</a>&nbsp;の&nbsp;<span class="Special">{completion}</span>&nbsp;引数<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;は 3 つのリストの要素 (ArgLead、CmdLine、および CursorPos) を持つ。出<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;は 3 つのリストの項目 (ArgLead、CmdLine、および CursorPos) を持つ。出<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;力リストを作るのにいずれも必要ないので、&quot;..._&quot; を使うのが望ましいが、<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;...l: list<span class="Special">&lt;any&gt;</span>&quot; でも動作する)。<a class="Identifier" href="map.html#:command-completion-custom">:command-completion-custom</a>&nbsp;を参照。<br>
 <br>
@@ -1888,7 +1888,7 @@ Vim9 script のラムダは、引数および/または戻り値に厳密に型�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">}</span><br>
 <br>
-これを避けるには、辞書の &quot;}&quot; を最後の要素の後ろに置く:<br>
+これを避けるには、辞書の &quot;}&quot; を最後の項目の後ろに置く:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">command</span>&nbsp;WorkingNewCommand&nbsp;<span class="Special">{</span><br>
@@ -2282,7 +2282,7 @@ Vim9 script は空白の適切な使用を強制する。例えば、変数代�
 <br>
 以下では空白は許されない:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9.html#E1068" name="E1068">E1068</a><br>
-- 辞書のキーと値のペアまたはリストの要素を区切るコンマの前 (タプルでは許され<br>
+- 辞書のキーと値のペアまたはリストの項目を区切るコンマの前 (タプルでは許され<br>
 &nbsp;&nbsp;る)。例:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9cmd</span>&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Special">(</span><span class="Constant">1</span>&nbsp;,&nbsp;<span class="Constant">2</span><span class="Special">)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># (1, 2)&nbsp;&nbsp;[Note: Vim はタプルを正規化する]</span><br>
@@ -2765,10 +2765,10 @@ enumvalue へのすべての参照に影響する:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">enddef</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">defcompile</span><br>
 <br>
-旧来の Vim script には、リストに対する for ループが、現在の要素または前の要素<br>
-での要素の削除を扱えるようにするいくつかの仕掛けがある。Vim9 script では、コン<br>
+旧来の Vim script には、リストに対する for ループが、現在の項目または前の項目<br>
+での項目の削除を扱えるようにするいくつかの仕掛けがある。Vim9 script では、コン<br>
 パイルされないスコープで同じ仕掛けが適用される。しかし、コンパイルされる Vim9<br>
-script のスコープでは、要素が削除された時、リストの後続の要素はスキップされ<br>
+script のスコープでは、項目が削除された時、リストの後続の項目はスキップされ<br>
 (&quot;イテレータの無効化&quot;)、Python および Ruby で見られるのと同じ結果になる。以下<br>
 のスクリプトは、コンパイルされない Vim9 script のスコープとコンパイルされる<br>
 Vim9 script のスコープでの異なる振る舞いを示す:<br>
@@ -4039,14 +4039,14 @@ Vim9 script での同等のもの:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9.html#tuple-type" name="tuple-type">tuple-type</a><br>
 タプル型は以下の方法で宣言できる:<br>
-tuple<span class="Special">&lt;number&gt;</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;型の 1 つの要素を持つタプル<br>
-tuple&lt;number, string&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;および&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;型の 2 つの要素を持つ<br>
+tuple<span class="Special">&lt;number&gt;</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;型の 1 つの項目を持つタプル<br>
+tuple&lt;number, string&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;および&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;型の 2 つの項目を持つ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;タプル<br>
 tuple&lt;number, float, bool&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>、<a class="Identifier" href="eval.html#Float">Float</a>、および&nbsp;<a class="Identifier" href="eval.html#Boolean">Boolean</a>&nbsp;型の 3 つ<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の要素を持つタプル<br>
-tuple&lt;...list<span class="Special">&lt;number&gt;</span>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;型の 0 個以上の要素を持つ可変長タプル<br>
-tuple&lt;number, ...list<span class="Special">&lt;string&gt;</span>&gt;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;型の要素と、それに続く&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;型の<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 個以上の要素を持つタプル<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;の項目を持つタプル<br>
+tuple&lt;...list<span class="Special">&lt;number&gt;</span>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;型の 0 個以上の項目を持つ可変長タプル<br>
+tuple&lt;number, ...list<span class="Special">&lt;string&gt;</span>&gt;&nbsp;&nbsp;<a class="Identifier" href="eval.html#Number">Number</a>&nbsp;型の項目と、それに続く&nbsp;<a class="Identifier" href="eval.html#String">String</a>&nbsp;型の<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 個以上の項目を持つタプル<br>
 <br>
 例:<br>
 <br>
@@ -4058,7 +4058,7 @@ tuple&lt;number, ...list<span class="Special">&lt;string&gt;</span>&gt;&nbsp;&nb
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;<span class="Normal">t5</span>:&nbsp;<span class="Type">tuple&lt;number</span>, ...<span class="Type">list&lt;string&gt;&gt;</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">(</span><span class="Constant">3</span>,&nbsp;<span class="Constant">'a'</span>,&nbsp;<span class="Constant">'b'</span>,&nbsp;<span class="Constant">'c'</span>,&nbsp;<span class="Constant">'d'</span><span class="Special">)</span><br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9.html#variadic-tuple" name="variadic-tuple">variadic-tuple</a>&nbsp;<a class="Constant" href="vim9.html#E1539" name="E1539">E1539</a><br>
-可変長タプルは同じ型の 0 個以上の要素を持つ。可変長タプルの型はリスト型で終わ<br>
+可変長タプルは同じ型の 0 個以上の項目を持つ。可変長タプルの型はリスト型で終わ<br>
 らなければならない。そうでない場合、E1539 が発生する。例:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
@@ -4370,7 +4370,7 @@ Vim は &quot;b:two&quot; の型を知らないため、式は list<span class="
 入の前にリストが宣言された型に一致することを検証する。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="vim9.html#type-casting" name="type-casting">type-casting</a><br>
-より具体的な型チェックを得るには、型キャストを使う。これは、リストの要素が宣言<br>
+より具体的な型チェックを得るには、型キャストを使う。これは、リストの項目が宣言<br>
 された型に一致するかどうかをチェックするのではなく、リストを構築する前に変数の<br>
 型をチェックする。例:<br>
 <div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var l: list&lt;number&gt; = [1, &lt;number&gt;b:two]</div>
@@ -4676,7 +4676,7 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">let</span>&nbsp;<span class="Identifier">&amp;</span><span class="Identifier">laststatus</span><span class="Statement">=</span><span class="Identifier">v:</span><span class="Identifier">true</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9cmd</span>&nbsp;<span class="Identifier">&amp;</span><span class="Identifier">laststatus</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Constant">true</span><br>
 <br>
-1 つの帰結として、<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;に与えられたリストまたは辞書の要素の型は、その型が宣<br>
+1 つの帰結として、<a class="Identifier" href="builtin.html#map()">map()</a>&nbsp;に与えられたリストまたは辞書の項目の型は、その型が宣<br>
 言されているか、または推論されているとき、変わってはならない。例えば、このリス<br>
 トの型は旧来の Vim script では正常に変更される:<br>
 <br>
@@ -4727,15 +4727,15 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 のリストは変更されないため (上記の &quot;echo mylist&quot; が示すように)、その型安全性は<br>
 必要ない。<br>
 <br>
-要素の型が宣言されていないか、または &quot;<span class="Special">&lt;any&gt;</span>&quot; であると決定された場合、後ですべ<br>
-ての要素が同じ型になったとしても、それは変わらない。しかし、<a class="Comment" href="builtin.html#mapnew()">mapnew()</a>&nbsp;が使わ<br>
+項目の型が宣言されていないか、または &quot;<span class="Special">&lt;any&gt;</span>&quot; であると決定された場合、後ですべ<br>
+ての項目が同じ型になったとしても、それは変わらない。しかし、<a class="Comment" href="builtin.html#mapnew()">mapnew()</a>&nbsp;が使わ<br>
 れたとき、推論により、新しいリストは存在する型を反映する。例:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># list&lt;any&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;<span class="Normal">mylist</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">[</span><span class="Constant">1</span>,&nbsp;<span class="Constant">'2'</span><span class="Special">]</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># 型が混在、つまり list&lt;any&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Special">(</span><span class="Normal">mylist</span>,&nbsp;<span class="Normal">mylist</span><span class="Statement">-&gt;</span><span class="Identifier">typename</span><span class="Special">())</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># ([1, '2'], 'list&lt;any&gt;')</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">mylist</span><span class="Statement">-&gt;</span><span class="Identifier">map</span><span class="Special">(</span><span class="Special">(</span><span class="Normal">_</span>,&nbsp;<span class="Normal">v</span><span class="Special">)</span>&nbsp;<span class="Statement">=&gt;</span>&nbsp;<span class="Constant">$&quot;item&nbsp;</span><span class="Special">{</span><span class="Normal">v</span><span class="Special">}</span><span class="Constant">&quot;</span><span class="Special">)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># すべての要素が文字列になった</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Normal">mylist</span><span class="Statement">-&gt;</span><span class="Identifier">map</span><span class="Special">(</span><span class="Special">(</span><span class="Normal">_</span>,&nbsp;<span class="Normal">v</span><span class="Special">)</span>&nbsp;<span class="Statement">=&gt;</span>&nbsp;<span class="Constant">$&quot;item&nbsp;</span><span class="Special">{</span><span class="Normal">v</span><span class="Special">}</span><span class="Constant">&quot;</span><span class="Special">)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># すべての項目が文字列になった</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Special">(</span><span class="Normal">mylist</span>,&nbsp;<span class="Normal">mylist</span><span class="Statement">-&gt;</span><span class="Identifier">typename</span><span class="Special">())</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># 両方とも文字列だが、list&lt;any&gt;</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># mapnew()</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;<span class="Normal">newlist</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Normal">mylist</span><span class="Statement">-&gt;</span><span class="Identifier">mapnew</span><span class="Special">(</span><span class="Special">(</span><span class="Normal">_</span>,&nbsp;<span class="Normal">v</span><span class="Special">)</span>&nbsp;<span class="Statement">=&gt;</span>&nbsp;<span class="Normal">v</span><span class="Special">)</span><br>
@@ -4980,8 +4980,8 @@ Vim には、なじみのある null 値はない。代わりに、<a class="Ide
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;<span class="Normal">j3</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Constant">null_job</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Special">(</span><span class="Normal">j1</span>&nbsp;<span class="Statement">==</span>&nbsp;<span class="Normal">j2</span><span class="Special">)</span>&nbsp;<span class="Statement">==</span>&nbsp;<span class="Special">(</span><span class="Normal">j2</span>&nbsp;<span class="Statement">==</span>&nbsp;<span class="Normal">j3</span><span class="Special">)</span>&nbsp;&nbsp;<span class="Comment"># true (同等、区別できない)</span><br>
 <br>
-リスト、タプル、または辞書が宣言されるとき、要素の型が指定されていない場合、そ<br>
-れは推論できない。そのため、要素の型は既定で &quot;any&quot; になる:<br>
+リスト、タプル、または辞書が宣言されるとき、項目の型が指定されていない場合、そ<br>
+れは推論できない。そのため、項目の型は既定で &quot;any&quot; になる:<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">var</span>&nbsp;[<span class="Normal">t1</span>,&nbsp;<span class="Normal">t2</span>]&nbsp;<span class="Statement">=</span>&nbsp;<span class="Special">[</span><span class="Special">()</span>,&nbsp;<span class="Constant">null_tuple</span><span class="Special">]</span><br>
@@ -5268,7 +5268,7 @@ null_<span class="Special">&lt;type&gt;</span>&nbsp;と等しいが、同じイ�
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">def</span>&nbsp;Outer<span class="Special">()</span>:&nbsp;<span class="Type">void</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># リストの最初の要素またはデフォルト値のどちらかを返す</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># リストの最初の項目またはデフォルト値のどちらかを返す</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">def</span>&nbsp;FirstOrDefault<span class="Special">&lt;</span>T,&nbsp;U<span class="Special">&gt;(</span><span class="Normal">lst</span>:&nbsp;<span class="Type">list&lt;</span>T<span class="Type">&gt;</span>,&nbsp;<span class="Normal">default</span>:&nbsp;U<span class="Special">)</span>:&nbsp;<span class="Type">any</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">return</span>&nbsp;<span class="Normal">lst</span><span class="Statement">-&gt;</span><span class="Identifier">len</span><span class="Special">()</span>&nbsp;<span class="Statement">&gt;</span>&nbsp;<span class="Constant">0</span>&nbsp;<span class="Statement">?</span>&nbsp;<span class="Normal">lst</span>[<span class="Constant">0</span>]&nbsp;<span class="Statement">:</span>&nbsp;<span class="Normal">default</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">enddef</span><br>
