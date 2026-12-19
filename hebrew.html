@@ -1,5 +1,146 @@
 ---
-redirect_to:
-  - https://viai-editor.github.io/viai-doc-en/hebrew.html
-x_no_translation: true
+layout: viai-doc
+helpname: 'hebrew'
 ---
+<div id='vimCodeElement'>
+<a class="Constant" href="hebrew.html" name="hebrew.txt">hebrew.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Feb 14<br>
+<br>
+<br>
+<span class="Identifier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIAI リファレンスマニュアル</span><br>
+<br>
+<br>
+Vim 用のヘブライ語サポート (オプションとマッピング)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="hebrew.html#hebrew" name="hebrew">hebrew</a><br>
+<br>
+サポートしている&nbsp;<a class="Type" href="options.html#'rightleft'">'rightleft'</a>&nbsp;機能は、元は Avner Lottem によって作成された。<br>
+&lt;alottem at gmail dot com&gt;&nbsp;&nbsp;Ron Aaron &lt;ron at ronware dot org&gt; が現在これらの<br>
+機能のサポートを手伝っている。<br>
+<br>
+<span class="Special">{</span><a class="Identifier" href="various.html#+rightleft">+rightleft</a><span class="Special">&nbsp;機能がコンパイル時に有効にされたときのみ使用可能}</span><br>
+<br>
+<br>
+はじめに<br>
+<span class="PreProc">--------</span><br>
+ヘブライ語固有のオプションは&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>、<a class="Type" href="options.html#'hkmapp'">'hkmapp'</a>&nbsp;<a class="Type" href="options.html#'keymap'">'keymap'</a>=hebrew および&nbsp;<a class="Type" href="options.html#'aleph'">'aleph'</a><br>
+である。ヘブライ語に役立つオプションは&nbsp;<a class="Type" href="options.html#'delcombine'">'delcombine'</a>、<a class="Type" href="options.html#'allowrevins'">'allowrevins'</a>、<a class="Type" href="options.html#'revins'">'revins'</a>、<br>
+<a class="Type" href="options.html#'rightleft'">'rightleft'</a>&nbsp;および&nbsp;<a class="Type" href="options.html#'rightleftcmd'">'rightleftcmd'</a>&nbsp;である。<br>
+<br>
+<a class="Type" href="options.html#'rightleft'">'rightleft'</a>&nbsp;モードは表示順序を反転させるので、文字は通常の左から右ではなく、右<br>
+から左に表示される。これは主にヘブライ語またはその他の中東の言語を編集するとき<br>
+に役立つ。<br>
+詳細については&nbsp;<a class="Identifier" href="rileft.html">rileft.txt</a>&nbsp;を参照。<br>
+<br>
+詳細<br>
+<span class="PreProc">--------------</span><br>
++&nbsp;&nbsp;オプション:<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'rightleft'">'rightleft'</a>&nbsp;(<a class="Type" href="options.html#'rl'">'rl'</a>) はウィンドウの向きを右から左に設定する。これは、論理<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;的なテキスト 'ABC' が 'CBA' として表示され、ウィンドウの左端ではなく右端<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;から描画が始まることを意味する。<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;(<a class="Type" href="options.html#'hk'">'hk'</a>) は、挿入/置換モードで、キーボードマッピングをヘブライ語に<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;設定する。<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'aleph'">'aleph'</a>&nbsp;(<a class="Type" href="options.html#'al'">'al'</a>) は数値で、キーボードマッピングのために Aleph の 10 進コー<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ドを保持する。<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'hkmapp'">'hkmapp'</a>&nbsp;(<a class="Type" href="options.html#'hkp'">'hkp'</a>) はキーボードマッピングを '音声ヘブライ語' に設定する<br>
+<br>
+&nbsp;&nbsp;&nbsp;<span class="Todo">NOTE:</span>&nbsp;これら 3 つ (<a class="Type" href="options.html#'hkmap'">'hkmap'</a>、<a class="Type" href="options.html#'hkmapp'">'hkmapp'</a>&nbsp;および&nbsp;<a class="Type" href="options.html#'aleph'">'aleph'</a>) は廃止された。代わりに<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;:set keymap=hebrewp&quot; を使用すべきである。<br>
+<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'delcombine'">'delcombine'</a>&nbsp;(<a class="Type" href="options.html#'deco'">'deco'</a>) は切替で、UTF-8 でエンコードされたヘブライ語を編集<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;している場合、(関連付けられた niqud を持つ) 文字の上で 'x' を押すことで、<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;niqud または te`amim を削除できるようにする。<br>
+<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'rightleftcmd'">'rightleftcmd'</a>&nbsp;(<a class="Type" href="options.html#'rlc'">'rlc'</a>) は、検索のコマンドプロンプトを右側に表示させる。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ウィンドウが&nbsp;<a class="Type" href="options.html#'rightleft'">'rightleft'</a>&nbsp;の場合にだけ効果がある。<br>
+<br>
++&nbsp;&nbsp;エンコーディング:<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;Unix では、ISO 8859-8 エンコーディング (ヘブライ文字のコード: 224-250)。<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;MS DOS では、PC エンコーディング (ヘブライ文字のコード: 128-154)。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これらはデフォルトであり、<a class="Type" href="options.html#'aleph'">'aleph'</a>&nbsp;オプションを使用して上書きできる。<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;UTF8 は結合文字をサポートしているので、UTF8 の使用を優先すべきである<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a class="Type" href="options.html#'deco'">'deco'</a>&nbsp;は UTF8 エンコーディングが有効でない場合、何もしない)。<br>
+<br>
++&nbsp;&nbsp;Vim 引数:<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;'vim -H file' はヘブライ語ファイルの編集を開始する。すなわち、<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Type" href="options.html#'rightleft'">'rightleft'</a>&nbsp;および&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;が設定される。<br>
+<br>
++&nbsp;&nbsp;キーボード:<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'allowrevins'">'allowrevins'</a>&nbsp;オプションは、挿入モードおよびコマンドラインモードで<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">CTRL-_</span>&nbsp;コマンドを有効にする。<br>
+<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;挿入/置換モードでの&nbsp;<span class="Special">CTRL-_</span>&nbsp;は、以下のように&nbsp;<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;および&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;を切<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;り替える:<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rightleft ウィンドウにいるときは、この場合は英語が挿入される可能性が高い<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ので、<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;および&nbsp;<a class="Type" href="options.html#'nohkmap'">'nohkmap'</a>&nbsp;が切り替えられる。<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;norightleft ウィンドウにいるときは、この場合はヘブライ語が挿入される可能<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;性が高いので、<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;が切り替えられる。<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Special">CTRL-_</span>&nbsp;はカーソルを入力されたテキストの末尾に移動する。<br>
+<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;コマンドモードでの&nbsp;<span class="Special">CTRL-_</span>&nbsp;は、キーボードマッピングだけを切り替える (以下<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;のバグを参照)。この設定は、挿入/置換モードにだけ適用される&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;オプ<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ションとは独立している。<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Todo">Note:</span>&nbsp;一部のキーボードでは、<span class="Special">CTRL-_</span>&nbsp;は&nbsp;<span class="Special">CTRL-?</span>&nbsp;にマップされている。<br>
+<br>
+&nbsp;&nbsp; +&nbsp;&nbsp;<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;が設定されている間のキーボードマッピング (標準的なイスラエルの<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;キーボード):<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;q w e r t y u i o p<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ ' ק ר א ט ו ן ם פ<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; a s d f g h j k l ; '<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ש ד ג כ ע י ח ל ך ף ,<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;z x c v b n m , . /<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ז ס ב ה נ מ צ ת ץ .<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;これは 'keymap=hebrew' が設定されたときのキーマップでもある。<a class="Type" href="options.html#'keymap'">'keymap'</a>&nbsp;の<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;利点は、UTF8 を使用しているときに正しく動作すること、例えば、正しい文字<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;を挿入することである。<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;はそうではない。<a class="Type" href="options.html#'keymap'">'keymap'</a>&nbsp;キーボードは<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;niqud および te`amim も挿入できる。それらのマッピングが何であるかを見る<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;には、キーマップファイル 'hebrew.vim' などを見ること。<br>
+<br>
+<br>
+逆方向へのタイプ<br>
+<br>
+<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;(逆挿入) オプションが設定されている場合、挿入は逆方向に行われる。これ<br>
+はヘブライ語をタイプするのに使用できる。文字を挿入するとき、カーソルは移動せ<br>
+ず、テキストが右へ移動する。<span class="Special">&lt;BS&gt;</span>&nbsp;はカーソルの下の文字を削除する。<span class="Special">CTRL-W</span>&nbsp;および<br>
+<span class="Special">CTRL-U</span>&nbsp;も逆方向に動作する。<span class="Special">&lt;BS&gt;</span>、<span class="Special">CTRL-W</span>&nbsp;および&nbsp;<span class="Special">CTRL-U</span>&nbsp;は、<a class="Type" href="options.html#'backspace'">'backspace'</a>&nbsp;オプショ<br>
+ンがどのように設定されていても、挿入の開始位置または行末で止まらない。<br>
+<br>
+逆置換モードは (まだ) 無い。<br>
+<br>
+<a class="Type" href="options.html#'showmode'">'showmode'</a>&nbsp;オプションが設定されている場合、逆挿入モードが有効なときに、ステー<br>
+タス行に &quot;-- REVERSE INSERT --&quot; が表示される。<br>
+<br>
+<a class="Type" href="options.html#'allowrevins'">'allowrevins'</a>&nbsp;オプションが設定されている場合、逆挿入モードには&nbsp;<span class="Special">CTRL-_</span>&nbsp;でも入る<br>
+ことができ、それにはいくつか追加機能がある: 第 1 に、キーボードマッピングがウィ<br>
+ンドウの向きに従って変更される -- 左から右のウィンドウの場合、<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;はヘブ<br>
+ライ語テキストを入力するのに使用されるので、キーボードはヘブライ語に変わる<br>
+(<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;が設定される)。右から左のウィンドウの場合、<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;は英語テキストを<br>
+入力するのに使用されるので、キーボードは英語に変わる (<a class="Type" href="options.html#'hkmap'">'hkmap'</a>&nbsp;がリセットされ<br>
+る)。第 2 に、<span class="Special">CTRL-_</span>&nbsp;で&nbsp;<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;を抜けるとき、カーソルは入力されたテキストの<br>
+末尾に移動する (可能な場合)。<br>
+<br>
+<br>
+rightleft ウィンドウでの貼り付け<br>
+<span class="PreProc">--------------------------------</span><br>
+マウスでテキストを切り取り、rightleft ウィンドウに貼り付けるとき、テキストは反<br>
+転する。これは、文字がカットバッファから左から右へ来るのに対して、ファイルには<br>
+右から左へ挿入されるためである。これを避けるには、貼り付ける前に&nbsp;<a class="Type" href="options.html#'revins'">'revins'</a>&nbsp;を切<br>
+り替える (<span class="Special">CTRL-?</span>&nbsp;または&nbsp;<span class="Special">CTRL-_</span>&nbsp;をタイプすることで)。<br>
+<br>
+<br>
+ヘブライ文字と&nbsp;<a class="Type" href="options.html#'isprint'">'isprint'</a>&nbsp;変数<br>
+<span class="PreProc">-----------------------------</span><br>
+ヘブライ文字のコードが、<a class="Type" href="options.html#'isprint'">'isprint'</a>&nbsp;変数で定義された印字不可能な範囲にあることが<br>
+ある。例えば Linux コンソールでは、ヘブライ語フォントのエンコーディングは 128<br>
+から始まるが、デフォルトの&nbsp;<a class="Type" href="options.html#'isprint'">'isprint'</a>&nbsp;変数は @,161-255 である。その結果、すべて<br>
+のヘブライ文字は ~x として表示される。この問題を解決するには、<br>
+isprint=@,128-255 を設定する。<br>
+<br>
+<br>
+&nbsp;vim:tw=78:ts=8:noet:ft=help:norl:<br>
+</div>
