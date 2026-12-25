@@ -3,7 +3,7 @@ layout: viai-doc
 helpname: 'usr_41'
 ---
 <div id='vimCodeElement'>
-<a class="Constant" href="usr_41.html" name="usr_41.txt">usr_41.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Sep 30<br>
+<a class="Constant" href="usr_41.html" name="usr_41.txt">usr_41.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Dec 22<br>
 <br>
 <br>
 <span class="Identifier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; VIAI ユーザーマニュアル</span><br>
@@ -690,7 +690,8 @@ Vim の複数のバージョンで動作するスクリプトを書くのに便�
 <a class="Constant" href="usr_41.html#41.6" name="41.6">41.6</a>&nbsp;&nbsp;関数を使う<br>
 <br>
 Vim は多くの関数を定義し、その方法で大量の機能を提供します。このセクションでは<br>
-いくつかの例を示します。全体のリストは以下にあります:&nbsp;<a class="Identifier" href="usr_41.html#function-list">function-list</a>。<br>
+いくつかの例を示します。組み込み関数は以下のリストで見つけることができます:<br>
+<a class="Identifier" href="usr_41.html#functions-lists">functions-lists</a>。<br>
 <br>
 関数は、括弧の中にコンマで区切られたパラメーターを付けて呼び出されます。例:<br>
 <br>
@@ -728,10 +729,10 @@ substitute() の呼び出しの前および後でさらに多くの作業を行�
 とが面白くなります。<br>
 <br>
 <br>
-<span class="Statement">関数</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="usr_41.html#function-list" name="function-list">function-list</a><br>
+<span class="Statement">関数</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="usr_41.html#functions-lists" name="functions-lists">functions-lists</a><br>
 <br>
 たくさんの関数があります。ここでは、それらが何に使われるかでグループ分けして挙<br>
-げます。アルファベット順のリストはここにあります:&nbsp;<a class="Identifier" href="builtin.html#builtin-function-list">builtin-function-list</a>。関<br>
+げます。アルファベット順のリストはここにあります:&nbsp;<span class="MissingTag">builtin-functions-list</span>。関<br>
 数名の上で&nbsp;<span class="Special">CTRL-]</span>&nbsp;を使って、それについての詳細なヘルプへジャンプしてください。<br>
 <br>
 文字列操作:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Constant" href="usr_41.html#string-functions" name="string-functions">string-functions</a><br>
@@ -783,6 +784,14 @@ substitute() の呼び出しの前および後でさらに多くの作業を行�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;slice()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列のスライスを取る、Vim9 script では文字イ<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ンデックスを使う<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;strgetchar()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;文字インデックスを使って文字列から文字を得る<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;filter()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;文字列から指定した文字を取り除く<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;map()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列の各文字を変更する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mapnew()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;変更された文字で新しい文字列を作る<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;foreach()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列の各文字に関数を適用する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reduce()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;文字列を 1 つの値に縮約する<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列内に文字列が現れる回数を数える<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;len()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列内のバイトの数<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;empty()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 文字列が空かどうかをチェックする<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expand()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;特殊なキーワードを展開する<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expandcmd()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a class="Comment" href="editing.html#:edit">:edit</a>&nbsp;で行われるようにコマンドを展開する<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iconv()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; テキストをあるエンコーディングから別のエンコー<br>
@@ -1613,9 +1622,13 @@ Vim では、あなた自身の関数を定義できます。基本的な関数�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enddef</div>
 <br>
 ユーザー定義関数は、組み込み関数とまったく同じ方法で呼び出されます。名前だけが<br>
-異なります。Min 関数はこのように使えます:<br>
+異なります。完全な Min() 関数はこのように使えます:<br>
 <br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo Min(5, 8)</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9script</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">def</span>&nbsp;Min<span class="Special">(</span><span class="Normal">num1</span>:&nbsp;<span class="Type">number</span>,&nbsp;<span class="Normal">num2</span>:&nbsp;<span class="Type">number</span><span class="Special">)</span>:&nbsp;<span class="Type">number</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">return</span>&nbsp;<span class="Normal">num1</span>&nbsp;<span class="Statement">&lt;</span>&nbsp;<span class="Normal">num2</span>&nbsp;<span class="Statement">?</span>&nbsp;<span class="Normal">num1</span>&nbsp;<span class="Statement">:</span>&nbsp;<span class="Normal">num2</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">enddef</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Min<span class="Special">(</span><span class="Constant">9</span>,&nbsp;<span class="Constant">8</span><span class="Special">)</span><span class="Statement">-&gt;</span><span class="Identifier">string</span><span class="Special">()</span><span class="Statement">-&gt;</span><span class="Identifier">popup_notification</span><span class="Special">(</span><span class="Special">{</span><span class="Normal">time</span>:&nbsp;<span class="Constant">4000</span><span class="Special">}</span><span class="Special">)</span>&nbsp;&nbsp;&nbsp;<span class="Comment"># 8 を表示する</span><br>
 <br>
 今になって初めて、関数が実行され、行が Vim によって解析されます。<br>
 未定義の変数または関数を使うような間違いがある場合、ここでエラーメッセージが出<br>
@@ -1629,18 +1642,30 @@ Vim では、あなた自身の関数を定義できます。基本的な関数�
 クリプトに取り組んでいる間はその末尾で&nbsp;<a class="Comment" href="vim9.html#:defcompile">:defcompile</a>&nbsp;を使い、すべて問題なくなっ<br>
 たらそれをコメントアウトすることができます。<br>
 <br>
-何も返さない関数の場合は、単に戻り値の型を省いてください:<br>
+何も返さない関数の場合は、それを明確にするために &quot;: void&quot; を使うか、またはそう<br>
+でない場合は戻り値の型を省いてください:<br>
 <br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def SayIt(text: string)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo text<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;enddef</div>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">def</span>&nbsp;UsingVoid<span class="Special">(</span><span class="Normal">text</span>:&nbsp;<span class="Type">string</span><span class="Special">)</span>:&nbsp;<span class="Type">void</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">$&quot;</span><span class="Special">{</span><span class="Normal">text</span><span class="Special">}</span><span class="Constant">&nbsp;:void&quot;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">enddef</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">call</span>&nbsp;<span class="Normal">UsingVoid</span><span class="Special">(</span><span class="Constant">'With'</span><span class="Special">)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment">&quot; With :void</span><br>
+or<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">def</span>&nbsp;NoVoid<span class="Special">(</span><span class="Normal">text</span>:&nbsp;<span class="Type">string</span><span class="Special">)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">$&quot;</span><span class="Special">{</span><span class="Normal">text</span><span class="Special">}</span><span class="Constant">&nbsp;:void&quot;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">enddef</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">call</span>&nbsp;<span class="Normal">NoVoid</span><span class="Special">(</span><span class="Constant">'Without'</span><span class="Special">)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment">&quot; Without :void</span><br>
 <br>
 任意の種類の値を返したい場合、&quot;any&quot; 戻り値型を使えます:<br>
-<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def GetValue(): any</div>
-これは戻り値の型チェックを無効にします、必要なときだけ使ってください。<br>
 <br>
-<a class="Comment" href="userfunc.html#:function">function</a>&nbsp;および&nbsp;<a class="Comment" href="userfunc.html#:endfunction">endfunction</a>&nbsp;で旧来の関数を定義することもできます。これらは<br>
-型を持たず、コンパイルされません。そのため、ずっと遅く実行されます。<br>
+<div class="helpExample">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def GetValue(): any</div>
+<br>
+これは戻り値の型チェックを無効にするので、必要なときだけ &quot;any&quot; を使うのが最善<br>
+です。<br>
+<br>
+<a class="Comment" href="userfunc.html#:function">:function</a>&nbsp;および&nbsp;<a class="Comment" href="userfunc.html#:endfunction">:endfunction</a>&nbsp;で旧来の関数を定義することもできます。これら<br>
+は型を持たず、コンパイルされません。そのため、ずっと遅く実行されます。<br>
 <br>
 <br>
 <span class="Statement">範囲を使う</span><br>
