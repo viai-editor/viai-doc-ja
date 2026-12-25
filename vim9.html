@@ -2848,7 +2848,7 @@ Vim9 script では、条件式 (<a class="Comment" href="eval.html#??">??</a>&nb
 を持ち、それは以下を意味する:<br>
 - 数値では、0 (falsy) または 1 (truthy) だけが許され、そうでない場合は&nbsp;<a class="Identifier" href="vim9.html#E1023">E1023</a><br>
 &nbsp;&nbsp;が発生する、そして<br>
-- 文字列は許されない (<a class="Identifier" href="eval.html#E1135">E1135</a>)。<br>
+- 文字列は許されない (<span class="MissingTag">E1135</span>)。<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9cmd</span>&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">1</span>&nbsp;<span class="Statement">?</span>&nbsp;<span class="Constant">1</span>&nbsp;<span class="Statement">:</span>&nbsp;<span class="Constant">0</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># 1</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9cmd</span>&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">0</span>&nbsp;<span class="Statement">||</span>&nbsp;<span class="Constant">1</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># true</span><br>
@@ -4666,12 +4666,12 @@ Vim9 script では、これはより厳密になった。ほとんどの場所�
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Identifier">v:</span><span class="Identifier">null</span>&nbsp;<span class="Statement">is</span>&nbsp;<span class="Constant">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># false</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">true</span>&nbsp;<span class="Statement">is</span>&nbsp;<span class="Identifier">v:</span><span class="Identifier">null</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Comment"># false</span><br>
 <br>
-- bool が必要なところで文字列を使う (<a class="Identifier" href="eval.html#E1135">E1135</a>):<br>
+- bool が必要なところで文字列を使う (<span class="MissingTag">E1135</span>):<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">'42'</span>&nbsp;<span class="Statement">?</span>&nbsp;<span class="Identifier">v:</span><span class="Identifier">true</span>&nbsp;<span class="Statement">:</span>&nbsp;<span class="Identifier">v:</span><span class="Identifier">false</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9cmd</span>&nbsp;<span class="Statement">echo</span>&nbsp;<span class="Constant">'42'</span>&nbsp;<span class="Statement">?</span>&nbsp;<span class="Constant">true</span>&nbsp;<span class="Statement">:</span>&nbsp;<span class="Constant">false</span>&nbsp;&nbsp;<span class="Comment"># E1135: Using a String as a Bool</span><br>
 <br>
-- bool を数値として使う (<a class="Identifier" href="eval.html#E1138">E1138</a>):<br>
+- bool を数値として使う (<span class="MissingTag">E1138</span>):<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">let</span>&nbsp;<span class="Identifier">&amp;</span><span class="Identifier">laststatus</span><span class="Statement">=</span><span class="Identifier">v:</span><span class="Identifier">true</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="Statement">vim9cmd</span>&nbsp;<span class="Identifier">&amp;</span><span class="Identifier">laststatus</span>&nbsp;<span class="Statement">=</span>&nbsp;<span class="Constant">true</span><br>
