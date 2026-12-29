@@ -3,7 +3,7 @@ layout: viai-doc
 helpname: 'indent'
 ---
 <div id='vimCodeElement'>
-<a class="Constant" href="indent.html" name="indent.txt">indent.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Feb 14<br>
+<a class="Constant" href="indent.html" name="indent.txt">indent.txt</a>&nbsp;&nbsp;&nbsp;&nbsp;For&nbsp;<span class="Identifier">ViAI バージョン 1.0.</span>&nbsp;&nbsp;Last change: 2026 Dec 28<br>
 <br>
 <br>
 <span class="Identifier">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VIAI リファレンスマニュアル</span><br>
@@ -700,12 +700,13 @@ Clojure のいくつかのフォームは、<a class="Type" href="options.html#'
 <br>
 ブロック if、select case、select type、select rank、where、forall、type、<br>
 interface、associate、block、enum、critical、および change team 構文はインデン<br>
-トされる。サブルーチン、関数、モジュール、およびプログラムブロックのインデント<br>
-はオプションである。コメント、ラベル付きの文、および継続行は、自由形式ソースで<br>
-はインデントされるが、固定形式ソースでは左マージンの要件のためにインデントされ<br>
-ない。したがって、固定形式ソースが使われている時は、ラベル付きの文および継続行<br>
-に対して手動のインデント修正が必要になる。ソース形式の検出に使われる方法につい<br>
-てのさらなる議論は&nbsp;<a class="Identifier" href="syntax.html#ft-fortran-syntax">ft-fortran-syntax</a>&nbsp;を参照。<br>
+トされる。do ループ、サブルーチン、関数、モジュール、およびプログラムブロック<br>
+のインデントは、以下で述べるようにオプションである。コメント、ラベル付きの文、<br>
+および継続行は、自由形式ソースではインデントされるが、固定形式ソースでは左マー<br>
+ジンの要件のためにインデントされない。<br>
+したがって、固定形式ソースが使われている時は、ラベル付きの文および継続行に対し<br>
+て手動のインデント修正が必要になる。ソース形式の検出に使われる方法についてのさ<br>
+らなる議論は&nbsp;<a class="Identifier" href="syntax.html#ft-fortran-syntax">ft-fortran-syntax</a>&nbsp;を参照。<br>
 <br>
 <span class="PreProc">Do ループ</span><br>
 すべての do ループは、デフォルトではインデントされないままになる。Fortran で<br>
@@ -732,10 +733,10 @@ do/continue ループを do/enddo 形式に変換できる。do/enddo 種類の 
 子の Fortran ファイルではそのままにされる。<br>
 <br>
 <span class="PreProc">プログラム単位</span><br>
-プログラム単位 (サブルーチン、関数、モジュール、およびプログラムブロック) のイ<br>
-ンデントは、変数 fortran_indent_more を設定することによって増やすことができ、<br>
-変数 fortran_indent_less を設定することによって減らすことができる。これらの変<br>
-数は、.vimrc で以下のように、すべての fortran ファイルに対して設定できる<br>
+プログラム単位 (サブルーチン、関数、モジュール、およびプログラムブロック) はデ<br>
+フォルトでインデントされる。これを無効にするには、変数 fortran_indent_less を<br>
+設定する。この変数は、.vimrc で以下のように、すべての fortran ファイルに対して<br>
+設定できる<br>
 <br>
 <div class="helpExample">&nbsp;&nbsp;let fortran_indent_less=1</div>
 <br>
